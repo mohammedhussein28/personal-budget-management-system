@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Budget Manager</title>
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body.dark-mode .auth-card { background: #1e1e1e; color: #f9fafb; }
+        body.dark-mode .auth-card input { background: #242424; border-color: #333; color: #f9fafb; }
+        body.dark-mode .auth-card input:focus { border-color: #4caf50; }
+        body.dark-mode .alert-error { background: #2c1515; color: #ef5350; border-color: #ef5350; }
+        body.dark-mode .alert-success { background: #152015; color: #4caf50; border-color: #4caf50; }
+        body.dark-mode .bottom-text a { color: #4caf50; }
+        .password-requirements { font-size: 11px; color: var(--text-muted, #6b7280); margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="logo-circle"><i class="fas fa-wallet wallet-icon"></i></div>
+            <h2>Create Account</h2>
+            <p class="subtitle">Start managing your finances today</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <label>Username</label><input type="text" name="username" required>
+                <label>Email</label><input type="email" name="email" required>
+                <label>Password</label><input type="password" name="password1" required>
+                <div class="password-requirements">Minimum 8 characters</div>
+                <label>Confirm Password</label><input type="password" name="password2" required>
+                <button type="submit">Register</button>
+            </form>
+
+            <div class="bottom-text">Already have an account? <a href="{% url 'login' %}">Login</a></div>
+        </div>
+    </div>
+</body>
+</html>

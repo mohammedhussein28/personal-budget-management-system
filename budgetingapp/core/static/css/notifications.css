@@ -1,0 +1,145 @@
+/* ===== NOTIFICATIONS PAGE STYLES ===== */
+:root {
+    --notif-bg: #ffffff;
+    --notif-border: #e5e7eb;
+    --notif-text: #374151;
+    --notif-text-light: #6b7280;
+    --notif-unread-bg: #fef9e7;
+    --notif-unread-border: #f57c00;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    background: var(--notif-bg);
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--notif-border);
+}
+
+.unread-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--notif-text);
+}
+
+.unread-count .material-icons {
+    font-size: 20px;
+    color: #2e7d32;
+}
+
+.mark-all-btn {
+    background: transparent;
+    color: #2e7d32;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mark-all-btn:hover {
+    background: #e8f5e9;
+}
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.notification {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--notif-bg);
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--notif-border);
+    transition: all 0.2s ease;
+}
+
+.notification:hover {
+    background: #fafafa;
+    border-color: #d0d5dd;
+}
+
+.notification.unread {
+    background: var(--notif-unread-bg);
+    border-left: 4px solid var(--notif-unread-border);
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.icon .material-icons { font-size: 20px; }
+.icon.red { background: #ffebee; color: #e53935; }
+.icon.green { background: #e8f5e9; color: #2e7d32; }
+.icon.blue { background: #e3f2fd; color: #1565c0; }
+.icon.purple { background: #f3e5f5; color: #7b1fa2; }
+
+.message {
+    flex: 1;
+    margin-left: 16px;
+}
+.message p {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: var(--notif-text);
+}
+.date {
+    font-size: 12px;
+    color: var(--notif-text-light);
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+}
+.actions span {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+.actions .mark { color: #2e7d32; }
+.actions .mark:hover { background: #e8f5e9; }
+.actions .delete { color: #e53935; }
+.actions .delete:hover { background: #ffebee; }
+.actions .material-icons { font-size: 18px; }
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--notif-border);
+}
+.empty-state .material-icons {
+    font-size: 48px;
+    color: #cbd5e1;
+    margin-bottom: 16px;
+}
+.empty-state p {
+    font-size: 14px;
+    color: var(--notif-text-light);
+}
+

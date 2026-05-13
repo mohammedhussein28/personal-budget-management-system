@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module core.views</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="core.html" class="white">core</a>.views</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Citsmo%5Cdesktop%5Cbudgetingapp%5Cbudgetingapp%5Ccore%5Cviews.py">c:\users\itsmo\desktop\budgetingapp\budgetingapp\core\views.py</a></td></tr></table>
+    <p></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="csv.html">csv</a><br>
+</td><td class="multicolumn"><a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="django.contrib.messages.html">django.contrib.messages</a><br>
+</td><td class="multicolumn"><a href="django.utils.timezone.html">django.utils.timezone</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-add_budget"><strong>add_budget</strong></a>(request)</dt><dd><span class="code">Creates&nbsp;or&nbsp;updates&nbsp;a&nbsp;budget&nbsp;for&nbsp;a&nbsp;specific&nbsp;category&nbsp;and&nbsp;month.<br>
+Uses&nbsp;get_or_create&nbsp;to&nbsp;handle&nbsp;existing&nbsp;budgets&nbsp;(updates&nbsp;limit&nbsp;if&nbsp;exists).</span></dd></dl>
+ <dl><dt><a name="-add_category"><strong>add_category</strong></a>(request)</dt><dd><span class="code">Processes&nbsp;POST&nbsp;request&nbsp;to&nbsp;create&nbsp;a&nbsp;new&nbsp;category&nbsp;for&nbsp;the&nbsp;user.<br>
+Validates&nbsp;name&nbsp;uniqueness&nbsp;before&nbsp;saving.</span></dd></dl>
+ <dl><dt><a name="-add_goal"><strong>add_goal</strong></a>(request)</dt><dd><span class="code">Creates&nbsp;a&nbsp;new&nbsp;savings&nbsp;goal&nbsp;from&nbsp;POST&nbsp;form&nbsp;data.<br>
+Redirects&nbsp;back&nbsp;to&nbsp;goals&nbsp;list&nbsp;after&nbsp;creation.</span></dd></dl>
+ <dl><dt><a name="-add_transaction"><strong>add_transaction</strong></a>(request)</dt><dd><span class="code">Processes&nbsp;POST&nbsp;request&nbsp;to&nbsp;create&nbsp;a&nbsp;new&nbsp;transaction.<br>
+Creates&nbsp;a&nbsp;notification&nbsp;for&nbsp;the&nbsp;transaction&nbsp;and&nbsp;triggers&nbsp;budget&nbsp;alert&nbsp;if&nbsp;expense.</span></dd></dl>
+ <dl><dt><a name="-budgets"><strong>budgets</strong></a>(request)</dt><dd><span class="code">Displays&nbsp;all&nbsp;budgets&nbsp;for&nbsp;the&nbsp;logged-in&nbsp;user&nbsp;along&nbsp;with&nbsp;their&nbsp;progress&nbsp;status<br>
+(Good,&nbsp;Warning,&nbsp;or&nbsp;Exceeded)&nbsp;for&nbsp;visual&nbsp;feedback.</span></dd></dl>
+ <dl><dt><a name="-categories"><strong>categories</strong></a>(request)</dt><dd><span class="code">Displays&nbsp;all&nbsp;categories&nbsp;belonging&nbsp;to&nbsp;the&nbsp;logged-in&nbsp;user.</span></dd></dl>
+ <dl><dt><a name="-check_budget_alert"><strong>check_budget_alert</strong></a>(user, category, date)</dt><dd><span class="code">Checks&nbsp;whether&nbsp;a&nbsp;transaction&nbsp;causes&nbsp;the&nbsp;user&nbsp;to&nbsp;reach&nbsp;or&nbsp;exceed<br>
+a&nbsp;budget&nbsp;threshold&nbsp;and&nbsp;creates&nbsp;a&nbsp;notification&nbsp;if&nbsp;needed.</span></dd></dl>
+ <dl><dt><a name="-dashboard"><strong>dashboard</strong></a>(request)</dt><dd><span class="code">Renders&nbsp;the&nbsp;main&nbsp;dashboard&nbsp;with&nbsp;financial&nbsp;summary&nbsp;including:<br>
+total&nbsp;balance,&nbsp;monthly&nbsp;income/expenses,&nbsp;budget&nbsp;status,&nbsp;recent&nbsp;transactions,<br>
+and&nbsp;counts&nbsp;of&nbsp;active&nbsp;budgets/goals.</span></dd></dl>
+ <dl><dt><a name="-delete_budget"><strong>delete_budget</strong></a>(request, id)</dt><dd><span class="code">Deletes&nbsp;a&nbsp;budget&nbsp;via&nbsp;POST&nbsp;request.&nbsp;Returns&nbsp;JSON&nbsp;response&nbsp;indicating&nbsp;success.</span></dd></dl>
+ <dl><dt><a name="-delete_category"><strong>delete_category</strong></a>(request, id)</dt><dd><span class="code">Deletes&nbsp;a&nbsp;category&nbsp;via&nbsp;POST&nbsp;request.&nbsp;Returns&nbsp;JSON&nbsp;response.<br>
+Prevents&nbsp;deletion&nbsp;if&nbsp;category&nbsp;has&nbsp;associated&nbsp;transactions.</span></dd></dl>
+ <dl><dt><a name="-delete_goal"><strong>delete_goal</strong></a>(request, id)</dt><dd><span class="code">Deletes&nbsp;a&nbsp;goal&nbsp;via&nbsp;POST&nbsp;request.&nbsp;Returns&nbsp;JSON&nbsp;response&nbsp;indicating&nbsp;success.</span></dd></dl>
+ <dl><dt><a name="-delete_notification"><strong>delete_notification</strong></a>(request, id)</dt><dd><span class="code">Deletes&nbsp;a&nbsp;notification&nbsp;via&nbsp;POST&nbsp;request.&nbsp;Returns&nbsp;JSON&nbsp;response&nbsp;indicating&nbsp;success.</span></dd></dl>
+ <dl><dt><a name="-delete_transaction"><strong>delete_transaction</strong></a>(request, id)</dt><dd><span class="code">Deletes&nbsp;a&nbsp;transaction&nbsp;via&nbsp;POST&nbsp;request.&nbsp;Returns&nbsp;JSON&nbsp;response&nbsp;indicating&nbsp;success.</span></dd></dl>
+ <dl><dt><a name="-edit_budget"><strong>edit_budget</strong></a>(request, id)</dt><dd><span class="code">Handles&nbsp;editing&nbsp;of&nbsp;an&nbsp;existing&nbsp;budget.&nbsp;GET&nbsp;shows&nbsp;edit&nbsp;form,&nbsp;POST&nbsp;updates&nbsp;the&nbsp;budget.</span></dd></dl>
+ <dl><dt><a name="-edit_category"><strong>edit_category</strong></a>(request, id)</dt><dd><span class="code">Handles&nbsp;editing&nbsp;of&nbsp;an&nbsp;existing&nbsp;category.&nbsp;GET&nbsp;shows&nbsp;edit&nbsp;form,&nbsp;POST&nbsp;updates&nbsp;the&nbsp;category.</span></dd></dl>
+ <dl><dt><a name="-edit_goal"><strong>edit_goal</strong></a>(request, id)</dt><dd><span class="code">Handles&nbsp;editing&nbsp;of&nbsp;an&nbsp;existing&nbsp;goal.&nbsp;GET&nbsp;shows&nbsp;edit&nbsp;form,&nbsp;POST&nbsp;updates&nbsp;the&nbsp;goal.</span></dd></dl>
+ <dl><dt><a name="-edit_transaction"><strong>edit_transaction</strong></a>(request, id)</dt><dd><span class="code">Handles&nbsp;editing&nbsp;of&nbsp;an&nbsp;existing&nbsp;transaction.&nbsp;GET&nbsp;shows&nbsp;edit&nbsp;form,&nbsp;POST&nbsp;updates&nbsp;the&nbsp;transaction.</span></dd></dl>
+ <dl><dt><a name="-export"><strong>export</strong></a>(request)</dt><dd><span class="code">Renders&nbsp;the&nbsp;export&nbsp;page&nbsp;where&nbsp;users&nbsp;can&nbsp;choose&nbsp;data&nbsp;export&nbsp;options.</span></dd></dl>
+ <dl><dt><a name="-export_all_data_json"><strong>export_all_data_json</strong></a>(request)</dt><dd><span class="code">Exports&nbsp;all&nbsp;user&nbsp;data&nbsp;(categories,&nbsp;transactions,&nbsp;budgets,&nbsp;goals,&nbsp;summary)<br>
+as&nbsp;a&nbsp;comprehensive&nbsp;JSON&nbsp;file&nbsp;for&nbsp;backup&nbsp;or&nbsp;migration&nbsp;purposes.</span></dd></dl>
+ <dl><dt><a name="-export_budgets_csv"><strong>export_budgets_csv</strong></a>(request)</dt><dd><span class="code">Exports&nbsp;all&nbsp;user&nbsp;budgets&nbsp;as&nbsp;a&nbsp;CSV&nbsp;file&nbsp;for&nbsp;download.<br>
+Includes&nbsp;columns:&nbsp;Category,&nbsp;Budget&nbsp;Limit,&nbsp;Amount&nbsp;Spent,&nbsp;Remaining,&nbsp;Progress&nbsp;%.</span></dd></dl>
+ <dl><dt><a name="-export_goals_csv"><strong>export_goals_csv</strong></a>(request)</dt><dd><span class="code">Exports&nbsp;all&nbsp;user&nbsp;savings&nbsp;goals&nbsp;as&nbsp;a&nbsp;CSV&nbsp;file&nbsp;for&nbsp;download.<br>
+Includes&nbsp;columns:&nbsp;Goal&nbsp;Name,&nbsp;Target&nbsp;Amount,&nbsp;Saved&nbsp;Amount,&nbsp;Remaining,&nbsp;Progress&nbsp;%,&nbsp;Deadline,&nbsp;Status.</span></dd></dl>
+ <dl><dt><a name="-export_transactions_csv"><strong>export_transactions_csv</strong></a>(request)</dt><dd><span class="code">Exports&nbsp;all&nbsp;user&nbsp;transactions&nbsp;as&nbsp;a&nbsp;CSV&nbsp;file&nbsp;for&nbsp;download.<br>
+Includes&nbsp;columns:&nbsp;Date,&nbsp;Category,&nbsp;Type,&nbsp;Amount,&nbsp;Description.</span></dd></dl>
+ <dl><dt><a name="-goals"><strong>goals</strong></a>(request)</dt><dd><span class="code">Displays&nbsp;all&nbsp;savings&nbsp;goals&nbsp;for&nbsp;the&nbsp;logged-in&nbsp;user.</span></dd></dl>
+ <dl><dt><a name="-mark_all_notifications_read"><strong>mark_all_notifications_read</strong></a>(request)</dt><dd><span class="code">Marks&nbsp;all&nbsp;unread&nbsp;notifications&nbsp;as&nbsp;read&nbsp;for&nbsp;the&nbsp;logged-in&nbsp;user.</span></dd></dl>
+ <dl><dt><a name="-mark_notification_read"><strong>mark_notification_read</strong></a>(request, id)</dt><dd><span class="code">Marks&nbsp;a&nbsp;single&nbsp;notification&nbsp;as&nbsp;read&nbsp;and&nbsp;redirects&nbsp;back&nbsp;to&nbsp;notifications&nbsp;list.</span></dd></dl>
+ <dl><dt><a name="-notifications"><strong>notifications</strong></a>(request)</dt><dd><span class="code">Displays&nbsp;all&nbsp;notifications&nbsp;for&nbsp;the&nbsp;logged-in&nbsp;user,<br>
+along&nbsp;with&nbsp;count&nbsp;of&nbsp;unread&nbsp;notifications.</span></dd></dl>
+ <dl><dt><a name="-profile"><strong>profile</strong></a>(request)</dt><dd><span class="code">Handles&nbsp;user&nbsp;profile&nbsp;management&nbsp;including:<br>
+-&nbsp;updating&nbsp;profile&nbsp;information&nbsp;(username,&nbsp;email,&nbsp;name)<br>
+-&nbsp;changing&nbsp;password&nbsp;with&nbsp;validation<br>
+-&nbsp;updating&nbsp;user&nbsp;preferences&nbsp;(currency,&nbsp;language,&nbsp;theme)</span></dd></dl>
+ <dl><dt><a name="-register_view"><strong>register_view</strong></a>(request)</dt><dd><span class="code">Handles&nbsp;user&nbsp;registration.&nbsp;Validates&nbsp;password&nbsp;confirmation&nbsp;and&nbsp;username&nbsp;uniqueness.<br>
+On&nbsp;success,&nbsp;redirects&nbsp;to&nbsp;login&nbsp;page&nbsp;with&nbsp;success&nbsp;message.</span></dd></dl>
+ <dl><dt><a name="-reports"><strong>reports</strong></a>(request)</dt><dd><span class="code">Renders&nbsp;the&nbsp;reports&nbsp;page&nbsp;where&nbsp;users&nbsp;can&nbsp;view&nbsp;charts&nbsp;and&nbsp;data&nbsp;visualizations.</span></dd></dl>
+ <dl><dt><a name="-reports_api"><strong>reports_api</strong></a>(request)</dt><dd><span class="code">Returns&nbsp;JSON&nbsp;data&nbsp;for&nbsp;reports&nbsp;page&nbsp;including:<br>
+-&nbsp;expenses&nbsp;by&nbsp;category&nbsp;for&nbsp;current&nbsp;month<br>
+-&nbsp;income&nbsp;vs&nbsp;expenses&nbsp;totals<br>
+-&nbsp;last&nbsp;6&nbsp;months&nbsp;expense&nbsp;trend</span></dd></dl>
+ <dl><dt><a name="-transactions"><strong>transactions</strong></a>(request)</dt><dd><span class="code">Displays&nbsp;all&nbsp;user&nbsp;transactions&nbsp;with&nbsp;filtering&nbsp;options:<br>
+search&nbsp;by&nbsp;description/category,&nbsp;filter&nbsp;by&nbsp;type&nbsp;(income/expense),&nbsp;filter&nbsp;by&nbsp;category&nbsp;name.</span></dd></dl>
+ <dl><dt><a name="-update_goal_progress"><strong>update_goal_progress</strong></a>(request, id)</dt><dd><span class="code">Adds&nbsp;a&nbsp;specified&nbsp;amount&nbsp;to&nbsp;a&nbsp;goal's&nbsp;current&nbsp;progress.<br>
+If&nbsp;the&nbsp;goal&nbsp;reaches&nbsp;or&nbsp;exceeds&nbsp;its&nbsp;target,&nbsp;marks&nbsp;it&nbsp;as&nbsp;completed<br>
+and&nbsp;creates&nbsp;a&nbsp;congratulatory&nbsp;notification.</span></dd></dl>
+</td></tr></table>
+</body></html>

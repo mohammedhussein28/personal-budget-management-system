@@ -1,0 +1,207 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goals</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <style>
+        .progress-cell { min-width: 180px; }
+        .progress-bar-small { height: 8px; background: var(--border-color); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+        .progress-fill-small { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+        .progress-fill-small.green { background: var(--success-color); }
+        .progress-percent { font-size: 12px; color: var(--text-muted); }
+        .status-green { color: var(--success-color); font-weight: 600; }
+        .actions-col { white-space: nowrap; }
+        .action { cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; padding: 5px; color: var(--text-muted); text-decoration: none; }
+        .action:hover { transform: scale(1.1); }
+        .action.edit:hover { color: var(--primary-color); }
+        .action.delete:hover { color: var(--danger-color); }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); overflow: auto; opacity: 0; transition: opacity 0.2s ease; }
+        .modal.show { opacity: 1; }
+        .modal-content { background-color: var(--card-color); margin: 5% auto; padding: 30px; width: 90%; max-width: 500px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close { float: right; font-size: 28px; font-weight: bold; cursor: pointer; color: var(--text-muted); }
+        .close:hover { color: var(--text-color); }
+        .modal-content h3 { margin-top: 0; margin-bottom: 20px; color: var(--text-color); border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; }
+        .modal-content label { display: block; margin-top: 15px; margin-bottom: 5px; font-weight: 600; color: var(--text-muted); }
+        .modal-content input { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 14px; box-sizing: border-box; background: var(--bg-color); color: var(--text-color); }
+        .modal-content button[type="submit"] { width: 100%; padding: 12px; margin-top: 25px; }
+        .add-btn { transition: all 0.3s ease; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <h2>Budget Manager</h2>
+            <nav>
+                <a href="{% url 'dashboard' %}"><span class="material-icons">dashboard</span> Dashboard</a>
+                <a href="{% url 'transactions' %}"><span class="material-icons">receipt</span> Transactions</a>
+                <a href="{% url 'budgets' %}"><span class="material-icons">calculate</span> Budgets</a>
+                <a href="{% url 'goals' %}" class="active"><span class="material-icons">flag</span> Goals</a>
+                <a href="{% url 'reports' %}"><span class="material-icons">bar_chart</span> Reports</a>
+                <a href="{% url 'ai_recommendations' %}"><span class="material-icons">psychology</span> AI Insights</a>
+                <a href="{% url 'notifications' %}"><span class="material-icons">notifications</span> Notifications</a>
+                <a href="{% url 'categories' %}"><span class="material-icons">category</span> Categories</a>
+                <a href="{% url 'profile' %}"><span class="material-icons">person</span> Profile & Settings</a>
+                <a href="{% url 'export' %}"><span class="material-icons">download</span> Export Data</a>
+            </nav>
+            <div class="sidebar-footer">
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn"><span class="material-icons">logout</span> Logout</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="topbar">
+                <h3>Savings Goals</h3>
+                <div class="topbar-right">
+                    <div class="search-box"><span class="material-icons">search</span><input type="text" placeholder="Search..."></div>
+                     <a href="{% url 'notifications' %}" class="notification-bell">
+                    <span class="material-icons">notifications_none</span>
+                    {% if unread_notifications_count > 0 %}
+                    <span class="badge">{{ unread_notifications_count }}</span>
+                    {% endif %}
+                </a>
+                    <button id="darkModeToggle" class="theme-btn"><span class="material-icons">dark_mode</span></button>
+                    <div class="divider"></div>
+                    <div class="user-info"><div class="avatar"><span class="material-icons">account_circle</span></div><span class="username">{{ request.user.username }}</span></div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="filter-bar">
+                    <button class="add-btn btn-primary" id="addGoalBtn"><span class="material-icons">add</span> Add Goal</button>
+                </div>
+
+                <div id="addGoalModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Add New Goal</h3>
+                        <form method="POST" action="{% url 'add_goal' %}">
+                            {% csrf_token %}
+                            <label>Goal Name</label><input type="text" name="name" placeholder="e.g., Buy a car" required>
+                            <label>Target Amount ($)</label><input type="number" name="target_amount" step="0.01" placeholder="0.00" required>
+                            <label>Deadline</label><input type="date" name="deadline" required>
+                            <button type="submit" class="btn-primary">Save Goal</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="updateGoalModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Update Goal Progress</h3>
+                        <form method="POST" action="{% url 'update_goal' 0 %}" id="updateGoalForm">
+                            {% csrf_token %}
+                            <label>Goal Name</label><input type="text" id="goalName" disabled style="background: var(--bg-color);">
+                            <label>Current Saved ($)</label><input type="text" id="currentSaved" disabled style="background: var(--bg-color);">
+                            <label>Add Amount ($)</label><input type="number" name="amount" step="0.01" placeholder="0.00" required>
+                            <button type="submit" class="btn-primary">Update Progress</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Target Amount</th>
+                                <th>Saved Amount</th>
+                                <th>Remaining</th>
+                                <th>Progress</th>
+                                <th>Deadline</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for goal in goals %}
+                            <tr>
+                                <td>{{ goal.name }}</td>
+                                <td>${{ goal.target_amount|floatformat:2 }}</td>
+                                <td class="status-green">${{ goal.current_amount|floatformat:2 }}</td>
+                                <td>${{ goal.remaining|floatformat:2 }}</td>
+                                <td class="progress-cell">
+                                    <div class="progress-bar-small"><div class="progress-fill-small green" style="width:{% if goal.progress > 100 %}100{% else %}{{ goal.progress }}{% endif %}%;"></div></div>
+                                    <span class="progress-percent">{{ goal.progress|floatformat:"1" }}%</span>
+                                </td>
+                                <td>{{ goal.deadline }}</td>
+                                <td class="actions-col">
+                                    <span class="action edit" onclick="openUpdateModal({{ goal.id }}, '{{ goal.name }}', {{ goal.current_amount|floatformat:2 }})"><span class="material-icons">edit</span></span>
+                                    <span class="action delete" onclick="deleteGoal({{ goal.id }})"><span class="material-icons">delete</span></span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" style="text-align:center; padding:32px;">No goals yet. Click "Add Goal" to create one.辍辍</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const addModal = document.getElementById('addGoalModal');
+        const updateModal = document.getElementById('updateGoalModal');
+        const addBtn = document.getElementById('addGoalBtn');
+        const closeBtns = document.querySelectorAll('.close');
+        
+        function openModal(modal) { 
+            modal.style.display = 'block'; 
+            setTimeout(() => modal.classList.add('show'), 10); 
+        }
+        
+        function closeModal(modal) { 
+            modal.classList.remove('show'); 
+            setTimeout(() => modal.style.display = 'none', 200); 
+        }
+        
+        if (addBtn) addBtn.onclick = () => openModal(addModal);
+        
+        closeBtns.forEach(btn => { 
+            btn.onclick = () => { 
+                closeModal(addModal); 
+                closeModal(updateModal); 
+            }; 
+        });
+        
+        window.onclick = e => { 
+            if (e.target === addModal) closeModal(addModal); 
+            if (e.target === updateModal) closeModal(updateModal); 
+        };
+        
+        const updateForm = document.getElementById('updateGoalForm');
+        
+        function openUpdateModal(id, name, currentSaved) { 
+            updateForm.action = `/goals/update/${id}/`; 
+            document.getElementById('goalName').value = name; 
+            document.getElementById('currentSaved').value = `$${currentSaved.toFixed(2)}`; 
+            openModal(updateModal); 
+        }
+        
+        function deleteGoal(id) { 
+            if (confirm('Delete this goal?')) { 
+                fetch(`/goals/delete/${id}/`, { 
+                    method: 'POST', 
+                    headers: { 
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value, 
+                        'Content-Type': 'application/json' 
+                    } 
+                }).then(r => r.json()).then(data => { 
+                    if (data.success) location.reload(); 
+                    else alert('Error deleting goal'); 
+                }); 
+            } 
+        }
+    </script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

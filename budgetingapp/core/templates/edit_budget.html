@@ -1,0 +1,206 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Budget</title>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{% static 'css/base.css' %}">
+
+    <style>
+
+        .edit-container {
+
+            max-width: 500px;
+
+            margin: 50px auto;
+
+            background: var(--card-color);
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            border: 1px solid var(--border-color);
+
+            box-shadow: var(--shadow-md);
+
+            transition:
+                background-color 0.3s ease,
+                border-color 0.3s ease,
+                color 0.3s ease;
+        }
+
+        .edit-container h2 {
+
+            margin-bottom: 20px;
+
+            color: var(--text-color);
+        }
+
+        .form-group {
+
+            margin-bottom: 20px;
+        }
+
+        label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-weight: 600;
+
+            color: var(--text-muted);
+        }
+
+        input,
+        select {
+
+            width: 100%;
+
+            padding: 10px;
+
+            border-radius: 6px;
+
+            border: 1px solid var(--border-color);
+
+            background: var(--bg-color);
+
+            color: var(--text-color);
+
+            font-size: 14px;
+
+            box-sizing: border-box;
+
+            transition:
+                background-color 0.3s ease,
+                border-color 0.3s ease,
+                color 0.3s ease;
+        }
+
+        input:focus,
+        select:focus {
+
+            outline: none;
+
+            border-color: var(--primary-color);
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin-top: 10px;
+        }
+
+        .cancel-btn {
+
+            background: var(--border-color);
+
+            color: var(--text-color);
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            transition:
+                background-color 0.3s ease,
+                color 0.3s ease;
+        }
+
+        .cancel-btn:hover {
+
+            background: var(--text-muted);
+
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="edit-container">
+
+        <h2>Edit Budget</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label>Category:</label>
+
+                <select name="category_id" required>
+
+                    {% for category in categories %}
+
+                    <option value="{{ category.id }}"
+                        {% if category.id == budget.category.id %}
+                            selected
+                        {% endif %}>
+
+                        {{ category.name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Budget Limit ($):</label>
+
+                <input type="number"
+                       name="limit"
+                       step="0.01"
+                       value="{{ budget.limit }}"
+                       required>
+
+            </div>
+
+            <button type="submit"
+                    class="btn-primary">
+
+                Update Budget
+
+            </button>
+
+        </form>
+
+        <a href="{% url 'budgets' %}">
+
+            <button class="cancel-btn">
+
+                Cancel
+
+            </button>
+
+        </a>
+
+    </div>
+
+    <!-- IMPORTANT -->
+    <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

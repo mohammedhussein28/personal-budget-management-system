@@ -1,0 +1,209 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Budget Manager</h2>
+        <nav>
+            <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <span class="material-icons">dashboard</span> Dashboard
+            </a>
+            <a href="{% url 'transactions' %}" class="{% if request.resolver_match.url_name == 'transactions' %}active{% endif %}">
+                <span class="material-icons">receipt</span> Transactions
+            </a>
+            <a href="{% url 'budgets' %}" class="{% if request.resolver_match.url_name == 'budgets' %}active{% endif %}">
+                <span class="material-icons">calculate</span> Budgets
+            </a>
+            <a href="{% url 'goals' %}" class="{% if request.resolver_match.url_name == 'goals' %}active{% endif %}">
+                <span class="material-icons">flag</span> Goals
+            </a>
+            <a href="{% url 'reports' %}" class="{% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+                <span class="material-icons">bar_chart</span> Reports
+            </a>
+            <a href="{% url 'ai_recommendations' %}" class="{% if request.resolver_match.url_name == 'ai_recommendations' %}active{% endif %}">
+                <span class="material-icons">psychology</span> AI Insights
+            </a>
+            <a href="{% url 'notifications' %}" class="{% if request.resolver_match.url_name == 'notifications' %}active{% endif %}">
+                <span class="material-icons">notifications</span> Notifications
+            </a>
+            <a href="{% url 'categories' %}" class="{% if request.resolver_match.url_name == 'categories' %}active{% endif %}">
+                <span class="material-icons">category</span> Categories
+            </a>
+            <a href="{% url 'profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+                <span class="material-icons">person</span> Profile & Settings
+            </a>
+            <a href="{% url 'export' %}" class="{% if request.resolver_match.url_name == 'export' %}active{% endif %}">
+                <span class="material-icons">download</span> Export Data
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    <span class="material-icons">logout</span> Logout
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <h3>Dashboard</h3>
+            <div class="topbar-right">
+                <form method="GET" action="{% url 'dashboard' %}" class="search-box">
+                    <span class="material-icons">search</span>
+                    <input type="text" name="search" value="{{ search_query|default:'' }}" placeholder="Search...">
+                </form>
+                <a href="{% url 'notifications' %}" class="notification-bell">
+                    <span class="material-icons">notifications_none</span>
+                    {% if unread_notifications_count > 0 %}
+                    <span class="badge">{{ unread_notifications_count }}</span>
+                    {% endif %}
+                </a>
+                <button id="darkModeToggle" class="theme-btn">
+                    <span class="material-icons">dark_mode</span>
+                </button>
+                <div class="divider"></div>
+                <div class="user-info">
+                    <div class="avatar"><span class="material-icons">account_circle</span></div>
+                    <span class="username">{{ request.user.username }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            {% if exceeded_budgets %}
+            <div class="alert alert-warning">
+                <span class="material-icons">warning</span>
+                Warning: You have exceeded your budget limit for {{ exceeded_budgets|join:", " }}
+            </div>
+            {% endif %}
+
+            <!-- STATS GRID -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon green"><span class="material-icons">account_balance_wallet</span></div>
+                    <div class="stat-info">
+                        <h4>Total Balance</h4>
+                        <div class="stat-value">${{ total_balance|default:"0.00" }}</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue"><span class="material-icons">trending_up</span></div>
+                    <div class="stat-info">
+                        <h4>Monthly Income</h4>
+                        <div class="stat-value">${{ monthly_income|default:"0.00" }}</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red"><span class="material-icons">trending_down</span></div>
+                    <div class="stat-info">
+                        <h4>Monthly Expenses</h4>
+                        <div class="stat-value">${{ monthly_expenses|default:"0.00" }}</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><span class="material-icons">credit_card</span></div>
+                    <div class="stat-info">
+                        <h4>Remaining Budget</h4>
+                        <div class="stat-value">${{ remaining_budget|default:"0.00" }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SMALL STATS -->
+            <div class="small-stats">
+                <div class="small-card">
+                    <div class="small-icon"><span class="material-icons">receipt_long</span></div>
+                    <div class="small-info"><p>Total Transactions</p><h3>{{ total_transactions|default:"0" }}</h3></div>
+                </div>
+                <div class="small-card">
+                    <div class="small-icon"><span class="material-icons">track_changes</span></div>
+                    <div class="small-info"><p>Active Budgets</p><h3>{{ active_budgets_count|default:"0" }}</h3></div>
+                </div>
+                <div class="small-card">
+                    <div class="small-icon"><span class="material-icons">emoji_events</span></div>
+                    <div class="small-info"><p>Active Goals</p><h3>{{ active_goals_count|default:"0" }}</h3></div>
+                </div>
+            </div>
+
+            <!-- AI INSIGHTS CTA (REPLACES RECOMMENDATIONS CARD) -->
+            <div class="ai-insights-cta">
+                <div class="cta-content">
+                    <span class="material-icons">psychology</span>
+                    <div>
+                        <h3>AI Financial Insights</h3>
+                        <p>Get personalized recommendations based on your spending patterns</p>
+                    </div>
+                </div>
+                <a href="{% url 'ai_recommendations' %}" class="btn-primary">
+                    View Insights <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- TWO COLUMNS -->
+            <div class="two-columns">
+                <div class="recent-card">
+                    <h3><span class="material-icons">history</span> Recent Transactions</h3>
+                    <div class="transaction-list">
+                        {% for transaction in recent_transactions %}
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <span class="material-icons transaction-icon">receipt</span>
+                                <span class="transaction-name">{{ transaction.category.name }}</span>
+                            </div>
+                            <div class="transaction-date">{{ transaction.date|date:"Y-m-d" }}</div>
+                            <div class="transaction-amount {% if transaction.category.type == 'expense' %}negative{% else %}positive{% endif %}">
+                                {% if transaction.category.type == 'expense' %}-{% else %}+{% endif %}${{ transaction.amount }}
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="transaction-item">No recent transactions.</div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="budget-card">
+                    <h3><span class="material-icons">speed</span> Budget Status</h3>
+                    {% for budget in budget_status %}
+                    <div class="budget-item">
+                        <div class="budget-label">
+                            <span class="material-icons budget-icon">attach_money</span>
+                            {{ budget.category.name }}
+                        </div>
+                        <div class="budget-values">${{ budget.spent }} / ${{ budget.limit }}</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill {% if budget.progress >= 100 %}red{% elif budget.progress >= 90 %}yellow{% else %}green{% endif %}" 
+                                style="width: {% if budget.progress > 100 %}100{% else %}{{ budget.progress }}{% endif %}%;"></div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="budget-item">No active budgets.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

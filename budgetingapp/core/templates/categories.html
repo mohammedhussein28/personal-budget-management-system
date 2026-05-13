@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <style>
+        .alert-message { background: var(--success-color); color: white; padding: 12px 16px; margin-bottom: 20px; border-radius: 8px; font-weight: 500; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); overflow: auto; opacity: 0; transition: opacity 0.2s ease; }
+        .modal.show { opacity: 1; }
+        .modal-content { background-color: var(--card-color); margin: 5% auto; padding: 30px; width: 90%; max-width: 500px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close { float: right; font-size: 28px; font-weight: bold; cursor: pointer; color: var(--text-muted); }
+        .close:hover { color: var(--text-color); }
+        .modal-content h3 { margin-top: 0; margin-bottom: 20px; color: var(--text-color); border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; }
+        .modal-content label { display: block; margin-top: 15px; margin-bottom: 5px; font-weight: 600; color: var(--text-muted); }
+        .modal-content input, .modal-content select { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 14px; box-sizing: border-box; background: var(--bg-color); color: var(--text-color); }
+        .modal-content button[type="submit"] { width: 100%; padding: 12px; margin-top: 25px; }
+        .add-btn { transition: all 0.3s ease; cursor: pointer; }
+        .action { cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; padding: 5px; color: var(--text-muted); text-decoration: none; }
+        .action:hover { transform: scale(1.1); }
+        .action.edit:hover { color: var(--primary-color); }
+        .action.delete:hover { color: var(--danger-color); }
+        .actions-col { white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <h2>Budget Manager</h2>
+            <nav>
+                <a href="{% url 'dashboard' %}"><span class="material-icons">dashboard</span> Dashboard</a>
+                <a href="{% url 'transactions' %}"><span class="material-icons">receipt</span> Transactions</a>
+                <a href="{% url 'budgets' %}"><span class="material-icons">calculate</span> Budgets</a>
+                <a href="{% url 'goals' %}"><span class="material-icons">flag</span> Goals</a>
+                <a href="{% url 'reports' %}"><span class="material-icons">bar_chart</span> Reports</a>
+                <a href="{% url 'ai_recommendations' %}"><span class="material-icons">psychology</span> AI Insights</a>
+                <a href="{% url 'notifications' %}"><span class="material-icons">notifications</span> Notifications</a>
+                <a href="{% url 'categories' %}" class="active"><span class="material-icons">category</span> Categories</a>
+                <a href="{% url 'profile' %}"><span class="material-icons">person</span> Profile & Settings</a>
+                <a href="{% url 'export' %}"><span class="material-icons">download</span> Export Data</a>
+            </nav>
+            <div class="sidebar-footer"><form method="POST" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="logout-btn"><span class="material-icons">logout</span> Logout</button></form></div>
+        </div>
+
+        <div class="main">
+            <div class="topbar">
+                <h3>Category Management</h3>
+                <div class="topbar-right">
+                    <div class="search-box"><span class="material-icons">search</span><input type="text" placeholder="Search..."></div>
+                     <a href="{% url 'notifications' %}" class="notification-bell">
+                    <span class="material-icons">notifications_none</span>
+                    {% if unread_notifications_count > 0 %}
+                    <span class="badge">{{ unread_notifications_count }}</span>
+                    {% endif %}
+                </a>
+                    <button id="darkModeToggle" class="theme-btn"><span class="material-icons">dark_mode</span></button>
+                    <div class="divider"></div>
+                    <div class="user-info"><div class="avatar"><span class="material-icons">account_circle</span></div><span class="username">{{ request.user.username }}</span></div>
+                </div>
+            </div>
+
+            <div class="content">
+                {% if messages %}{% for message in messages %}<div class="alert-message">{{ message }}</div>{% endfor %}{% endif %}
+
+                <div class="table-header"><button class="add-btn btn-primary" id="addCategoryBtn"><span class="material-icons">add</span> Add Category</button></div>
+
+                <div id="addCategoryModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Add New Category</h3>
+                        <form method="POST" action="{% url 'add_category' %}" id="addCategoryForm">
+                            {% csrf_token %}
+                            <label>Category Name</label><input type="text" name="name" placeholder="Enter category name" required>
+                            <label>Category Type</label><select name="type" required><option value="expense">Expense</option><option value="income">Income</option></select>
+                            <button type="submit">Save Category</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="table">
+                        <thead><tr><th>Category Name</th><th>Type</th><th>Actions</th></tr></thead>
+                        <tbody id="categoriesTableBody">
+                            {% for category in categories %}
+                            <tr data-id="{{ category.id }}">
+                                <td class="category-name">{{ category.name }}</td>
+                                <td>{% if category.type == 'income' %}<span class="status-badge green">Income</span>{% else %}<span class="status-badge red">Expense</span>{% endif %}</td>
+                                <td class="actions-col">
+                                    <span class="action edit" data-id="{{ category.id }}" data-name="{{ category.name }}" data-type="{{ category.type }}"><span class="material-icons">edit</span></span>
+                                    <span class="action delete" data-id="{{ category.id }}"><span class="material-icons">delete</span></span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="3" style="text-align:center; padding:32px; color:var(--text-muted);">No categories yet. Click "Add Category" to create one.辍辍</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('addCategoryModal');
+        const addBtn = document.getElementById('addCategoryBtn');
+        const closeBtn = document.querySelector('.close');
+        addBtn.onclick = function() { modal.style.display = 'block'; setTimeout(() => modal.classList.add('show'), 10); };
+        closeBtn.onclick = function() { closeModal(); };
+        window.onclick = function(event) { if (event.target === modal) closeModal(); };
+        function closeModal() { modal.classList.remove('show'); setTimeout(() => { modal.style.display = 'none'; document.getElementById('addCategoryForm').reset(); }, 200); }
+        {% comment %} document.querySelectorAll('.action.edit').forEach(btn => { btn.addEventListener('click', function() { window.location.href = `/categories/edit/${this.dataset.id}/`; }); });
+        document.querySelectorAll('.action.delete').forEach(btn => { btn.addEventListener('click', function() { const id = this.dataset.id; const row = this.closest('tr'); const categoryName = row.querySelector('.category-name')?.textContent || 'this category'; if (confirm(`Delete "${categoryName}"?`)) { fetch(`/categories/delete/${id}/`, { method: 'POST', headers: { 'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value, 'Content-Type': 'application/json' } }).then(response => response.json()).then(data => { if (data.success) { row.remove(); const toast = document.createElement('div'); toast.textContent = 'Category deleted successfully!'; toast.style.cssText = 'position:fixed; bottom:20px; right:20px; background:var(--success-color); color:white; padding:12px 24px; border-radius:8px; z-index:1100;'; document.body.appendChild(toast); setTimeout(() => toast.remove(), 3000); } else { alert(data.error || 'Error deleting category'); } }).catch(error => { console.error(error); alert('Error deleting category'); }); } }); });
+    {% endcomment %}
+        </script> 
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/categories.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .reports-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
+        .filter-group { display: flex; flex-direction: column; gap: 6px; }
+        .filter-group label { font-size: 12px; font-weight: 500; color: var(--text-muted); margin: 0; }
+        .month-select { padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; background: var(--card-color); color: var(--text-color); min-width: 160px; }
+        .reports-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 30px; }
+        .report-card { background: var(--card-color); padding: 20px; border-radius: 12px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); }
+        .report-card.large { grid-column: span 2; }
+        .report-card h4 { margin-bottom: 20px; color: var(--text-color); font-size: 16px; font-weight: 600; padding-bottom: 10px; border-bottom: 2px solid var(--primary-color); }
+        canvas { max-height: 280px; width: 100% !important; }
+        @media (max-width: 768px) {
+            .reports-grid { grid-template-columns: 1fr; gap: 20px; }
+            .report-card.large { grid-column: span 1; }
+            .reports-header { flex-direction: column; align-items: stretch; }
+            .filter-group { width: 100%; }
+            .month-select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <h2>Budget Manager</h2>
+            <nav>
+                <a href="{% url 'dashboard' %}"><span class="material-icons">dashboard</span> Dashboard</a>
+                <a href="{% url 'transactions' %}"><span class="material-icons">receipt</span> Transactions</a>
+                <a href="{% url 'budgets' %}"><span class="material-icons">calculate</span> Budgets</a>
+                <a href="{% url 'goals' %}"><span class="material-icons">flag</span> Goals</a>
+                <a href="{% url 'reports' %}" class="active"><span class="material-icons">bar_chart</span> Reports</a>
+                <a href="{% url 'ai_recommendations' %}"><span class="material-icons">psychology</span> AI Insights</a>
+                <a href="{% url 'notifications' %}"><span class="material-icons">notifications</span> Notifications</a>
+                <a href="{% url 'categories' %}"><span class="material-icons">category</span> Categories</a>
+                <a href="{% url 'profile' %}"><span class="material-icons">person</span> Profile & Settings</a>
+                <a href="{% url 'export' %}"><span class="material-icons">download</span> Export Data</a>
+            </nav>
+            <div class="sidebar-footer">
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn"><span class="material-icons">logout</span> Logout</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="topbar">
+                <h3>Financial Reports</h3>
+                <div class="topbar-right">
+                    <div class="search-box"><span class="material-icons">search</span><input type="text" placeholder="Search..."></div>
+                     <a href="{% url 'notifications' %}" class="notification-bell">
+                    <span class="material-icons">notifications_none</span>
+                    {% if unread_notifications_count > 0 %}
+                    <span class="badge">{{ unread_notifications_count }}</span>
+                    {% endif %}
+                </a>
+                    <button id="darkModeToggle" class="theme-btn"><span class="material-icons">dark_mode</span></button>
+                    <div class="divider"></div>
+                    <div class="user-info"><div class="avatar"><span class="material-icons">account_circle</span></div><span class="username">{{ request.user.username }}</span></div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="reports-header">
+                    <div class="filter-group"><label>Select Month</label><select id="monthSelect" class="month-select"></select></div>
+                    <button id="generateReportBtn" class="btn-primary"><span class="material-icons">bar_chart</span> Generate Report</button>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card"><h4>Expenses by Category</h4><canvas id="pieChart"></canvas></div>
+                    <div class="report-card"><h4>Income vs Expenses</h4><canvas id="barChart"></canvas></div>
+                </div>
+                <div class="report-card large"><h4>Spending Trend (Last 6 Months)</h4><canvas id="lineChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let pieChart, barChart, lineChart;
+        async function loadReports(month = null) {
+            document.querySelectorAll('canvas').forEach(c => c.style.opacity = '0.5');
+            let url = '/reports/api/'; if (month) url += `?month=${month}`;
+            const response = await fetch(url);
+            const data = await response.json();
+            if (pieChart) pieChart.destroy();
+            if (barChart) barChart.destroy();
+            if (lineChart) lineChart.destroy();
+            
+            const pieCtx = document.getElementById('pieChart').getContext('2d');
+            pieChart = new Chart(pieCtx, { type: 'pie', data: { labels: data.categories || ['No Data'], datasets: [{ data: data.amounts || [1], backgroundColor: ['#2e7d32', '#e53935', '#f57c00', '#1565c0', '#8e24aa', '#009688', '#ff6d00', '#c2185b'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } }, tooltip: { callbacks: { label: function(context) { return context.label + ': $' + context.raw.toFixed(2); } } } } } });
+            
+            const barCtx = document.getElementById('barChart').getContext('2d');
+            const income = data.income || 0, expenses = data.expenses || 0;
+            barChart = new Chart(barCtx, { type: 'bar', data: { labels: ['Income', 'Expenses'], datasets: [{ label: 'Amount ($)', data: [income, expenses], backgroundColor: ['#2e7d32', '#e53935'], borderRadius: 8, borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: true, scales: { y: { beginAtZero: true, title: { display: true, text: 'Amount ($)' }, grid: { color: '#e5e7eb' } }, x: { grid: { display: false } } }, plugins: { tooltip: { callbacks: { label: function(context) { return context.dataset.label + ': $' + context.raw.toFixed(2); } } } } } });
+            
+            const lineCtx = document.getElementById('lineChart').getContext('2d');
+            lineChart = new Chart(lineCtx, { type: 'line', data: { labels: data.months || ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], datasets: [{ label: 'Monthly Expenses', data: data.trend || [0,0,0,0,0,0], borderColor: '#e53935', backgroundColor: 'rgba(229,57,53,0.05)', borderWidth: 2, tension: 0.3, fill: true, pointRadius: 3, pointHoverRadius: 6, pointBackgroundColor: '#e53935', pointBorderColor: 'white', pointBorderWidth: 2 }] }, options: { responsive: true, maintainAspectRatio: true, scales: { y: { beginAtZero: true, title: { display: true, text: 'Amount ($)' }, grid: { color: '#e5e7eb' } }, x: { title: { display: true, text: 'Month' }, grid: { display: false } } }, plugins: { tooltip: { callbacks: { label: function(context) { return 'Expenses: $' + context.raw.toFixed(2); } } } } } });
+            
+            document.querySelectorAll('canvas').forEach(c => c.style.opacity = '1');
+        }
+        function populateMonthOptions() {
+            const select = document.getElementById('monthSelect');
+            const now = new Date();
+            const options = [];
+            for (let i = 0; i < 6; i++) {
+                const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const value = `${year}-${month}`;
+                const label = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+                options.push({ value, label });
+            }
+            select.innerHTML = options.map(opt => `<option value="${opt.value}">${opt.label}</option>`).join('');
+            const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+            select.value = currentYearMonth;
+        }
+        document.addEventListener('DOMContentLoaded', () => { populateMonthOptions(); loadReports(document.getElementById('monthSelect').value); });
+        document.getElementById('generateReportBtn').addEventListener('click', () => { loadReports(document.getElementById('monthSelect').value); });
+    </script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

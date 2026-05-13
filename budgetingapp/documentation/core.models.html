@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module core.models</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="core.html" class="white">core</a>.models</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Citsmo%5Cdesktop%5Cbudgetingapp%5Cbudgetingapp%5Ccore%5Cmodels.py">c:\users\itsmo\desktop\budgetingapp\budgetingapp\core\models.py</a></td></tr></table>
+    <p></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="django.db.models.html">django.db.models</a><br>
+</td><td class="multicolumn"><a href="django.utils.timezone.html">django.utils.timezone</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="django.db.models.base.html#Model">django.db.models.base.Model</a>(<a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="core.models.html#Budget">Budget</a>
+</dt><dt class="heading-text"><a href="core.models.html#Category">Category</a>
+</dt><dt class="heading-text"><a href="core.models.html#Goal">Goal</a>
+</dt><dt class="heading-text"><a href="core.models.html#Notification">Notification</a>
+</dt><dt class="heading-text"><a href="core.models.html#Transaction">Transaction</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Budget">class <strong>Budget</strong></a>(<a href="django.db.models.base.html#Model">django.db.models.base.Model</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Budget">Budget</a>(*args,&nbsp;**kwargs)<br>
+&nbsp;<br>
+Defines&nbsp;a&nbsp;spending&nbsp;limit&nbsp;for&nbsp;a&nbsp;specific&nbsp;expense&nbsp;category&nbsp;within&nbsp;a&nbsp;given&nbsp;month.<br>
+Tracks&nbsp;how&nbsp;much&nbsp;has&nbsp;been&nbsp;spent&nbsp;and&nbsp;calculates&nbsp;remaining&nbsp;budget&nbsp;and&nbsp;progress&nbsp;percentage.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="core.models.html#Budget">Budget</a></dd>
+<dd><a href="django.db.models.base.html#Model">django.db.models.base.Model</a></dd>
+<dd><a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Budget-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<strong>created_at</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<dl><dt><a name="Budget-get_next_by_created_at"><strong>get_next_by_created_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: created_at&gt;, is_next=True, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Budget-get_next_by_month"><strong>get_next_by_month</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateField: month&gt;, is_next=True, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Budget-get_next_by_updated_at"><strong>get_next_by_updated_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: updated_at&gt;, is_next=True, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Budget-get_previous_by_created_at"><strong>get_previous_by_created_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: created_at&gt;, is_next=False, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Budget-get_previous_by_month"><strong>get_previous_by_month</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateField: month&gt;, is_next=False, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Budget-get_previous_by_updated_at"><strong>get_previous_by_updated_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: updated_at&gt;, is_next=False, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<strong>id</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>limit</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>month</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>updated_at</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<hr>
+Readonly properties defined here:<br>
+<dl><dt><strong>progress</strong></dt>
+</dl>
+<dl><dt><strong>remaining</strong></dt>
+</dl>
+<dl><dt><strong>spent</strong></dt>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>category</strong></dt>
+</dl>
+<dl><dt><strong>category_id</strong></dt>
+</dl>
+<dl><dt><strong>user</strong></dt>
+</dl>
+<dl><dt><strong>user_id</strong></dt>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>DoesNotExist</strong> = &lt;class 'core.models.Budget.DoesNotExist'&gt;</dl>
+
+<dl><dt><strong>MultipleObjectsReturned</strong> = &lt;class 'core.models.Budget.MultipleObjectsReturned'&gt;</dl>
+
+<dl><dt><strong>NotUpdated</strong> = &lt;class 'core.models.Budget.NotUpdated'&gt;</dl>
+
+<dl><dt><strong>objects</strong> = &lt;django.db.models.manager.Manager object&gt;</dl>
+
+<hr>
+Methods inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><a name="Budget-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="Budget-__getstate__"><strong>__getstate__</strong></a>(self)</dt><dd><span class="code">Hook&nbsp;to&nbsp;allow&nbsp;choosing&nbsp;the&nbsp;attributes&nbsp;to&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="Budget-__hash__"><strong>__hash__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;hash(self).</span></dd></dl>
+
+<dl><dt><a name="Budget-__init__"><strong>__init__</strong></a>(self, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Budget-__reduce__"><strong>__reduce__</strong></a>(self)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="Budget-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Budget-__setstate__"><strong>__setstate__</strong></a>(self, state)</dt></dl>
+
+<dl><dt>async <a name="Budget-adelete"><strong>adelete</strong></a>(self, using=None, keep_parents=False)</dt></dl>
+
+<dl><dt>async <a name="Budget-arefresh_from_db"><strong>arefresh_from_db</strong></a>(self, using=None, fields=None, from_queryset=None)</dt></dl>
+
+<dl><dt>async <a name="Budget-asave"><strong>asave</strong></a>(self, *, force_insert=False, force_update=False, using=None, update_fields=None)</dt></dl>
+
+<dl><dt><a name="Budget-clean"><strong>clean</strong></a>(self)</dt><dd><span class="code">Hook&nbsp;for&nbsp;doing&nbsp;any&nbsp;extra&nbsp;model-wide&nbsp;validation&nbsp;after&nbsp;<a href="#Budget-clean">clean</a>()&nbsp;has&nbsp;been<br>
+called&nbsp;on&nbsp;every&nbsp;field&nbsp;by&nbsp;self.<strong>clean_fields</strong>.&nbsp;Any&nbsp;ValidationError&nbsp;raised<br>
+by&nbsp;this&nbsp;method&nbsp;will&nbsp;not&nbsp;be&nbsp;associated&nbsp;with&nbsp;a&nbsp;particular&nbsp;field;&nbsp;it&nbsp;will<br>
+have&nbsp;a&nbsp;special-case&nbsp;association&nbsp;with&nbsp;the&nbsp;field&nbsp;defined&nbsp;by<br>
+NON_FIELD_ERRORS.</span></dd></dl>
+
+<dl><dt><a name="Budget-clean_fields"><strong>clean_fields</strong></a>(self, exclude=None)</dt><dd><span class="code">Clean&nbsp;all&nbsp;fields&nbsp;and&nbsp;raise&nbsp;a&nbsp;ValidationError&nbsp;containing&nbsp;a&nbsp;dict<br>
+of&nbsp;all&nbsp;validation&nbsp;errors&nbsp;if&nbsp;any&nbsp;occur.</span></dd></dl>
+
+<dl><dt><a name="Budget-date_error_message"><strong>date_error_message</strong></a>(self, lookup_type, field_name, unique_for)</dt></dl>
+
+<dl><dt><a name="Budget-delete"><strong>delete</strong></a>(self, using=None, keep_parents=False)</dt></dl>
+
+<dl><dt><a name="Budget-full_clean"><strong>full_clean</strong></a>(self, exclude=None, validate_unique=True, validate_constraints=True)</dt><dd><span class="code">Call&nbsp;<a href="#Budget-clean_fields">clean_fields</a>(),&nbsp;<a href="#Budget-clean">clean</a>(),&nbsp;<a href="#Budget-validate_unique">validate_unique</a>(),&nbsp;and<br>
+<a href="#Budget-validate_constraints">validate_constraints</a>()&nbsp;on&nbsp;the&nbsp;model.&nbsp;Raise&nbsp;a&nbsp;ValidationError&nbsp;for&nbsp;any<br>
+errors&nbsp;that&nbsp;occur.</span></dd></dl>
+
+<dl><dt><a name="Budget-get_constraints"><strong>get_constraints</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Budget-get_deferred_fields"><strong>get_deferred_fields</strong></a>(self)</dt><dd><span class="code">Return&nbsp;a&nbsp;set&nbsp;containing&nbsp;names&nbsp;of&nbsp;deferred&nbsp;fields&nbsp;for&nbsp;this&nbsp;instance.</span></dd></dl>
+
+<dl><dt><a name="Budget-prepare_database_save"><strong>prepare_database_save</strong></a>(self, field)</dt></dl>
+
+<dl><dt><a name="Budget-refresh_from_db"><strong>refresh_from_db</strong></a>(self, using=None, fields=None, from_queryset=None)</dt><dd><span class="code">Reload&nbsp;field&nbsp;values&nbsp;from&nbsp;the&nbsp;database.<br>
+&nbsp;<br>
+By&nbsp;default,&nbsp;the&nbsp;reloading&nbsp;happens&nbsp;from&nbsp;the&nbsp;database&nbsp;this&nbsp;instance&nbsp;was<br>
+loaded&nbsp;from,&nbsp;or&nbsp;by&nbsp;the&nbsp;read&nbsp;router&nbsp;if&nbsp;this&nbsp;instance&nbsp;wasn't&nbsp;loaded&nbsp;from<br>
+any&nbsp;database.&nbsp;The&nbsp;using&nbsp;parameter&nbsp;will&nbsp;override&nbsp;the&nbsp;default.<br>
+&nbsp;<br>
+Fields&nbsp;can&nbsp;be&nbsp;used&nbsp;to&nbsp;specify&nbsp;which&nbsp;fields&nbsp;to&nbsp;reload.&nbsp;The&nbsp;fields<br>
+should&nbsp;be&nbsp;an&nbsp;iterable&nbsp;of&nbsp;field&nbsp;attnames.&nbsp;If&nbsp;fields&nbsp;is&nbsp;None,&nbsp;then<br>
+all&nbsp;non-deferred&nbsp;fields&nbsp;are&nbsp;reloaded.<br>
+&nbsp;<br>
+When&nbsp;accessing&nbsp;deferred&nbsp;fields&nbsp;of&nbsp;an&nbsp;instance,&nbsp;the&nbsp;deferred&nbsp;loading<br>
+of&nbsp;the&nbsp;field&nbsp;will&nbsp;call&nbsp;this&nbsp;method.</span></dd></dl>
+
+<dl><dt><a name="Budget-save"><strong>save</strong></a>(self, *, force_insert=False, force_update=False, using=None, update_fields=None)</dt><dd><span class="code">Save&nbsp;the&nbsp;current&nbsp;instance.&nbsp;Override&nbsp;this&nbsp;in&nbsp;a&nbsp;subclass&nbsp;if&nbsp;you&nbsp;want&nbsp;to<br>
+control&nbsp;the&nbsp;saving&nbsp;process.<br>
+&nbsp;<br>
+The&nbsp;'force_insert'&nbsp;and&nbsp;'force_update'&nbsp;parameters&nbsp;can&nbsp;be&nbsp;used&nbsp;to&nbsp;insist<br>
+that&nbsp;the&nbsp;"save"&nbsp;must&nbsp;be&nbsp;an&nbsp;SQL&nbsp;insert&nbsp;or&nbsp;update&nbsp;(or&nbsp;equivalent&nbsp;for<br>
+non-SQL&nbsp;backends),&nbsp;respectively.&nbsp;Normally,&nbsp;they&nbsp;should&nbsp;not&nbsp;be&nbsp;set.</span></dd></dl>
+
+<dl><dt><a name="Budget-save_base"><strong>save_base</strong></a>(self, raw=False, force_insert=False, force_update=False, using=None, update_fields=None)</dt><dd><span class="code">Handle&nbsp;the&nbsp;parts&nbsp;of&nbsp;saving&nbsp;which&nbsp;should&nbsp;be&nbsp;done&nbsp;only&nbsp;once&nbsp;per&nbsp;save,<br>
+yet&nbsp;need&nbsp;to&nbsp;be&nbsp;done&nbsp;in&nbsp;raw&nbsp;saves,&nbsp;too.&nbsp;This&nbsp;includes&nbsp;some&nbsp;sanity<br>
+checks&nbsp;and&nbsp;signal&nbsp;sending.<br>
+&nbsp;<br>
+The&nbsp;'raw'&nbsp;argument&nbsp;is&nbsp;telling&nbsp;save_base&nbsp;not&nbsp;to&nbsp;save&nbsp;any&nbsp;parent<br>
+models&nbsp;and&nbsp;not&nbsp;to&nbsp;do&nbsp;any&nbsp;changes&nbsp;to&nbsp;the&nbsp;values&nbsp;before&nbsp;save.&nbsp;This<br>
+is&nbsp;used&nbsp;by&nbsp;fixture&nbsp;loading.</span></dd></dl>
+
+<dl><dt><a name="Budget-serializable_value"><strong>serializable_value</strong></a>(self, field_name)</dt><dd><span class="code">Return&nbsp;the&nbsp;value&nbsp;of&nbsp;the&nbsp;field&nbsp;name&nbsp;for&nbsp;this&nbsp;instance.&nbsp;If&nbsp;the&nbsp;field&nbsp;is<br>
+a&nbsp;foreign&nbsp;key,&nbsp;return&nbsp;the&nbsp;id&nbsp;value&nbsp;instead&nbsp;of&nbsp;the&nbsp;object.&nbsp;If&nbsp;there's<br>
+no&nbsp;Field&nbsp;object&nbsp;with&nbsp;this&nbsp;name&nbsp;on&nbsp;the&nbsp;model,&nbsp;return&nbsp;the&nbsp;model<br>
+attribute's&nbsp;value.<br>
+&nbsp;<br>
+Used&nbsp;to&nbsp;serialize&nbsp;a&nbsp;field's&nbsp;value&nbsp;(in&nbsp;the&nbsp;serializer,&nbsp;or&nbsp;form&nbsp;output,<br>
+for&nbsp;example).&nbsp;Normally,&nbsp;you&nbsp;would&nbsp;just&nbsp;access&nbsp;the&nbsp;attribute&nbsp;directly<br>
+and&nbsp;not&nbsp;use&nbsp;this&nbsp;method.</span></dd></dl>
+
+<dl><dt><a name="Budget-unique_error_message"><strong>unique_error_message</strong></a>(self, model_class, unique_check)</dt></dl>
+
+<dl><dt><a name="Budget-validate_constraints"><strong>validate_constraints</strong></a>(self, exclude=None)</dt></dl>
+
+<dl><dt><a name="Budget-validate_unique"><strong>validate_unique</strong></a>(self, exclude=None)</dt><dd><span class="code">Check&nbsp;unique&nbsp;constraints&nbsp;on&nbsp;the&nbsp;model&nbsp;and&nbsp;raise&nbsp;ValidationError&nbsp;if&nbsp;any<br>
+failed.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><a name="Budget-check"><strong>check</strong></a>(**kwargs)</dt></dl>
+
+<dl><dt><a name="Budget-from_db"><strong>from_db</strong></a>(db, field_names, values)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><strong>pk</strong></dt>
+</dl>
+<hr>
+Class methods inherited from <a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a>:<br>
+<dl><dt><a name="Budget-__init_subclass__"><strong>__init_subclass__</strong></a>(**kwargs)</dt><dd><span class="code">This&nbsp;method&nbsp;is&nbsp;called&nbsp;when&nbsp;a&nbsp;class&nbsp;is&nbsp;subclassed.<br>
+&nbsp;<br>
+The&nbsp;default&nbsp;implementation&nbsp;does&nbsp;nothing.&nbsp;It&nbsp;may&nbsp;be<br>
+overridden&nbsp;to&nbsp;extend&nbsp;subclasses.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Category">class <strong>Category</strong></a>(<a href="django.db.models.base.html#Model">django.db.models.base.Model</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Category">Category</a>(*args,&nbsp;**kwargs)<br>
+&nbsp;<br>
+Represents&nbsp;a&nbsp;user-defined&nbsp;category&nbsp;for&nbsp;income&nbsp;or&nbsp;expense&nbsp;transactions.<br>
+Each&nbsp;category&nbsp;belongs&nbsp;to&nbsp;one&nbsp;user&nbsp;and&nbsp;is&nbsp;used&nbsp;to&nbsp;classify&nbsp;transactions.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="core.models.html#Category">Category</a></dd>
+<dd><a href="django.db.models.base.html#Model">django.db.models.base.Model</a></dd>
+<dd><a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Category-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<strong>color</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>created_at</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<dl><dt><a name="Category-get_next_by_created_at"><strong>get_next_by_created_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: created_at&gt;, is_next=True, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Category-get_previous_by_created_at"><strong>get_previous_by_created_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: created_at&gt;, is_next=False, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Category-get_type_display"><strong>get_type_display</strong></a> = _method(self, *, field=&lt;django.db.models.fields.CharField: type&gt;)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<strong>icon</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>id</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>name</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>type</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>budgets</strong></dt>
+</dl>
+<dl><dt><strong>transactions</strong></dt>
+</dl>
+<dl><dt><strong>user</strong></dt>
+</dl>
+<dl><dt><strong>user_id</strong></dt>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>DoesNotExist</strong> = &lt;class 'core.models.Category.DoesNotExist'&gt;</dl>
+
+<dl><dt><strong>MultipleObjectsReturned</strong> = &lt;class 'core.models.Category.MultipleObjectsReturned'&gt;</dl>
+
+<dl><dt><strong>NotUpdated</strong> = &lt;class 'core.models.Category.NotUpdated'&gt;</dl>
+
+<dl><dt><strong>TYPE_CHOICES</strong> = [('expense', 'Expense'), ('income', 'Income')]</dl>
+
+<dl><dt><strong>objects</strong> = &lt;django.db.models.manager.Manager object&gt;</dl>
+
+<hr>
+Methods inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><a name="Category-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="Category-__getstate__"><strong>__getstate__</strong></a>(self)</dt><dd><span class="code">Hook&nbsp;to&nbsp;allow&nbsp;choosing&nbsp;the&nbsp;attributes&nbsp;to&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="Category-__hash__"><strong>__hash__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;hash(self).</span></dd></dl>
+
+<dl><dt><a name="Category-__init__"><strong>__init__</strong></a>(self, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(<a href="#Category-type">type</a>(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Category-__reduce__"><strong>__reduce__</strong></a>(self)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="Category-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Category-__setstate__"><strong>__setstate__</strong></a>(self, state)</dt></dl>
+
+<dl><dt>async <a name="Category-adelete"><strong>adelete</strong></a>(self, using=None, keep_parents=False)</dt></dl>
+
+<dl><dt>async <a name="Category-arefresh_from_db"><strong>arefresh_from_db</strong></a>(self, using=None, fields=None, from_queryset=None)</dt></dl>
+
+<dl><dt>async <a name="Category-asave"><strong>asave</strong></a>(self, *, force_insert=False, force_update=False, using=None, update_fields=None)</dt></dl>
+
+<dl><dt><a name="Category-clean"><strong>clean</strong></a>(self)</dt><dd><span class="code">Hook&nbsp;for&nbsp;doing&nbsp;any&nbsp;extra&nbsp;model-wide&nbsp;validation&nbsp;after&nbsp;<a href="#Category-clean">clean</a>()&nbsp;has&nbsp;been<br>
+called&nbsp;on&nbsp;every&nbsp;field&nbsp;by&nbsp;self.<strong>clean_fields</strong>.&nbsp;Any&nbsp;ValidationError&nbsp;raised<br>
+by&nbsp;this&nbsp;method&nbsp;will&nbsp;not&nbsp;be&nbsp;associated&nbsp;with&nbsp;a&nbsp;particular&nbsp;field;&nbsp;it&nbsp;will<br>
+have&nbsp;a&nbsp;special-case&nbsp;association&nbsp;with&nbsp;the&nbsp;field&nbsp;defined&nbsp;by<br>
+NON_FIELD_ERRORS.</span></dd></dl>
+
+<dl><dt><a name="Category-clean_fields"><strong>clean_fields</strong></a>(self, exclude=None)</dt><dd><span class="code">Clean&nbsp;all&nbsp;fields&nbsp;and&nbsp;raise&nbsp;a&nbsp;ValidationError&nbsp;containing&nbsp;a&nbsp;dict<br>
+of&nbsp;all&nbsp;validation&nbsp;errors&nbsp;if&nbsp;any&nbsp;occur.</span></dd></dl>
+
+<dl><dt><a name="Category-date_error_message"><strong>date_error_message</strong></a>(self, lookup_type, field_name, unique_for)</dt></dl>
+
+<dl><dt><a name="Category-delete"><strong>delete</strong></a>(self, using=None, keep_parents=False)</dt></dl>
+
+<dl><dt><a name="Category-full_clean"><strong>full_clean</strong></a>(self, exclude=None, validate_unique=True, validate_constraints=True)</dt><dd><span class="code">Call&nbsp;<a href="#Category-clean_fields">clean_fields</a>(),&nbsp;<a href="#Category-clean">clean</a>(),&nbsp;<a href="#Category-validate_unique">validate_unique</a>(),&nbsp;and<br>
+<a href="#Category-validate_constraints">validate_constraints</a>()&nbsp;on&nbsp;the&nbsp;model.&nbsp;Raise&nbsp;a&nbsp;ValidationError&nbsp;for&nbsp;any<br>
+errors&nbsp;that&nbsp;occur.</span></dd></dl>
+
+<dl><dt><a name="Category-get_constraints"><strong>get_constraints</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Category-get_deferred_fields"><strong>get_deferred_fields</strong></a>(self)</dt><dd><span class="code">Return&nbsp;a&nbsp;set&nbsp;containing&nbsp;names&nbsp;of&nbsp;deferred&nbsp;fields&nbsp;for&nbsp;this&nbsp;instance.</span></dd></dl>
+
+<dl><dt><a name="Category-prepare_database_save"><strong>prepare_database_save</strong></a>(self, field)</dt></dl>
+
+<dl><dt><a name="Category-refresh_from_db"><strong>refresh_from_db</strong></a>(self, using=None, fields=None, from_queryset=None)</dt><dd><span class="code">Reload&nbsp;field&nbsp;values&nbsp;from&nbsp;the&nbsp;database.<br>
+&nbsp;<br>
+By&nbsp;default,&nbsp;the&nbsp;reloading&nbsp;happens&nbsp;from&nbsp;the&nbsp;database&nbsp;this&nbsp;instance&nbsp;was<br>
+loaded&nbsp;from,&nbsp;or&nbsp;by&nbsp;the&nbsp;read&nbsp;router&nbsp;if&nbsp;this&nbsp;instance&nbsp;wasn't&nbsp;loaded&nbsp;from<br>
+any&nbsp;database.&nbsp;The&nbsp;using&nbsp;parameter&nbsp;will&nbsp;override&nbsp;the&nbsp;default.<br>
+&nbsp;<br>
+Fields&nbsp;can&nbsp;be&nbsp;used&nbsp;to&nbsp;specify&nbsp;which&nbsp;fields&nbsp;to&nbsp;reload.&nbsp;The&nbsp;fields<br>
+should&nbsp;be&nbsp;an&nbsp;iterable&nbsp;of&nbsp;field&nbsp;attnames.&nbsp;If&nbsp;fields&nbsp;is&nbsp;None,&nbsp;then<br>
+all&nbsp;non-deferred&nbsp;fields&nbsp;are&nbsp;reloaded.<br>
+&nbsp;<br>
+When&nbsp;accessing&nbsp;deferred&nbsp;fields&nbsp;of&nbsp;an&nbsp;instance,&nbsp;the&nbsp;deferred&nbsp;loading<br>
+of&nbsp;the&nbsp;field&nbsp;will&nbsp;call&nbsp;this&nbsp;method.</span></dd></dl>
+
+<dl><dt><a name="Category-save"><strong>save</strong></a>(self, *, force_insert=False, force_update=False, using=None, update_fields=None)</dt><dd><span class="code">Save&nbsp;the&nbsp;current&nbsp;instance.&nbsp;Override&nbsp;this&nbsp;in&nbsp;a&nbsp;subclass&nbsp;if&nbsp;you&nbsp;want&nbsp;to<br>
+control&nbsp;the&nbsp;saving&nbsp;process.<br>
+&nbsp;<br>
+The&nbsp;'force_insert'&nbsp;and&nbsp;'force_update'&nbsp;parameters&nbsp;can&nbsp;be&nbsp;used&nbsp;to&nbsp;insist<br>
+that&nbsp;the&nbsp;"save"&nbsp;must&nbsp;be&nbsp;an&nbsp;SQL&nbsp;insert&nbsp;or&nbsp;update&nbsp;(or&nbsp;equivalent&nbsp;for<br>
+non-SQL&nbsp;backends),&nbsp;respectively.&nbsp;Normally,&nbsp;they&nbsp;should&nbsp;not&nbsp;be&nbsp;set.</span></dd></dl>
+
+<dl><dt><a name="Category-save_base"><strong>save_base</strong></a>(self, raw=False, force_insert=False, force_update=False, using=None, update_fields=None)</dt><dd><span class="code">Handle&nbsp;the&nbsp;parts&nbsp;of&nbsp;saving&nbsp;which&nbsp;should&nbsp;be&nbsp;done&nbsp;only&nbsp;once&nbsp;per&nbsp;save,<br>
+yet&nbsp;need&nbsp;to&nbsp;be&nbsp;done&nbsp;in&nbsp;raw&nbsp;saves,&nbsp;too.&nbsp;This&nbsp;includes&nbsp;some&nbsp;sanity<br>
+checks&nbsp;and&nbsp;signal&nbsp;sending.<br>
+&nbsp;<br>
+The&nbsp;'raw'&nbsp;argument&nbsp;is&nbsp;telling&nbsp;save_base&nbsp;not&nbsp;to&nbsp;save&nbsp;any&nbsp;parent<br>
+models&nbsp;and&nbsp;not&nbsp;to&nbsp;do&nbsp;any&nbsp;changes&nbsp;to&nbsp;the&nbsp;values&nbsp;before&nbsp;save.&nbsp;This<br>
+is&nbsp;used&nbsp;by&nbsp;fixture&nbsp;loading.</span></dd></dl>
+
+<dl><dt><a name="Category-serializable_value"><strong>serializable_value</strong></a>(self, field_name)</dt><dd><span class="code">Return&nbsp;the&nbsp;value&nbsp;of&nbsp;the&nbsp;field&nbsp;name&nbsp;for&nbsp;this&nbsp;instance.&nbsp;If&nbsp;the&nbsp;field&nbsp;is<br>
+a&nbsp;foreign&nbsp;key,&nbsp;return&nbsp;the&nbsp;id&nbsp;value&nbsp;instead&nbsp;of&nbsp;the&nbsp;object.&nbsp;If&nbsp;there's<br>
+no&nbsp;Field&nbsp;object&nbsp;with&nbsp;this&nbsp;name&nbsp;on&nbsp;the&nbsp;model,&nbsp;return&nbsp;the&nbsp;model<br>
+attribute's&nbsp;value.<br>
+&nbsp;<br>
+Used&nbsp;to&nbsp;serialize&nbsp;a&nbsp;field's&nbsp;value&nbsp;(in&nbsp;the&nbsp;serializer,&nbsp;or&nbsp;form&nbsp;output,<br>
+for&nbsp;example).&nbsp;Normally,&nbsp;you&nbsp;would&nbsp;just&nbsp;access&nbsp;the&nbsp;attribute&nbsp;directly<br>
+and&nbsp;not&nbsp;use&nbsp;this&nbsp;method.</span></dd></dl>
+
+<dl><dt><a name="Category-unique_error_message"><strong>unique_error_message</strong></a>(self, model_class, unique_check)</dt></dl>
+
+<dl><dt><a name="Category-validate_constraints"><strong>validate_constraints</strong></a>(self, exclude=None)</dt></dl>
+
+<dl><dt><a name="Category-validate_unique"><strong>validate_unique</strong></a>(self, exclude=None)</dt><dd><span class="code">Check&nbsp;unique&nbsp;constraints&nbsp;on&nbsp;the&nbsp;model&nbsp;and&nbsp;raise&nbsp;ValidationError&nbsp;if&nbsp;any<br>
+failed.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><a name="Category-check"><strong>check</strong></a>(**kwargs)</dt></dl>
+
+<dl><dt><a name="Category-from_db"><strong>from_db</strong></a>(db, field_names, values)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><strong>pk</strong></dt>
+</dl>
+<hr>
+Class methods inherited from <a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a>:<br>
+<dl><dt><a name="Category-__init_subclass__"><strong>__init_subclass__</strong></a>(**kwargs)</dt><dd><span class="code">This&nbsp;method&nbsp;is&nbsp;called&nbsp;when&nbsp;a&nbsp;class&nbsp;is&nbsp;subclassed.<br>
+&nbsp;<br>
+The&nbsp;default&nbsp;implementation&nbsp;does&nbsp;nothing.&nbsp;It&nbsp;may&nbsp;be<br>
+overridden&nbsp;to&nbsp;extend&nbsp;subclasses.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Goal">class <strong>Goal</strong></a>(<a href="django.db.models.base.html#Model">django.db.models.base.Model</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Goal">Goal</a>(*args,&nbsp;**kwargs)<br>
+&nbsp;<br>
+Represents&nbsp;a&nbsp;savings&nbsp;goal&nbsp;with&nbsp;target&nbsp;amount&nbsp;and&nbsp;deadline.<br>
+Tracks&nbsp;progress&nbsp;as&nbsp;the&nbsp;user&nbsp;adds&nbsp;money&nbsp;toward&nbsp;the&nbsp;goal.<br>
+Can&nbsp;be&nbsp;active,&nbsp;completed,&nbsp;or&nbsp;cancelled.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="core.models.html#Goal">Goal</a></dd>
+<dd><a href="django.db.models.base.html#Model">django.db.models.base.Model</a></dd>
+<dd><a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Goal-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<strong>created_at</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>current_amount</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>deadline</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<dl><dt><a name="Goal-get_next_by_created_at"><strong>get_next_by_created_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: created_at&gt;, is_next=True, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Goal-get_next_by_deadline"><strong>get_next_by_deadline</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateField: deadline&gt;, is_next=True, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Goal-get_next_by_updated_at"><strong>get_next_by_updated_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: updated_at&gt;, is_next=True, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Goal-get_previous_by_created_at"><strong>get_previous_by_created_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: created_at&gt;, is_next=False, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Goal-get_previous_by_deadline"><strong>get_previous_by_deadline</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateField: deadline&gt;, is_next=False, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Goal-get_previous_by_updated_at"><strong>get_previous_by_updated_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: updated_at&gt;, is_next=False, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Goal-get_status_display"><strong>get_status_display</strong></a> = _method(self, *, field=&lt;django.db.models.fields.CharField: status&gt;)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<strong>id</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>name</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>status</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>target_amount</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>updated_at</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<hr>
+Readonly properties defined here:<br>
+<dl><dt><strong>progress</strong></dt>
+</dl>
+<dl><dt><strong>remaining</strong></dt>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>user</strong></dt>
+</dl>
+<dl><dt><strong>user_id</strong></dt>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>DoesNotExist</strong> = &lt;class 'core.models.Goal.DoesNotExist'&gt;</dl>
+
+<dl><dt><strong>MultipleObjectsReturned</strong> = &lt;class 'core.models.Goal.MultipleObjectsReturned'&gt;</dl>
+
+<dl><dt><strong>NotUpdated</strong> = &lt;class 'core.models.Goal.NotUpdated'&gt;</dl>
+
+<dl><dt><strong>STATUS_CHOICES</strong> = [('active', 'Active'), ('completed', 'Completed'), ('cancelled', 'Cancelled')]</dl>
+
+<dl><dt><strong>objects</strong> = &lt;django.db.models.manager.Manager object&gt;</dl>
+
+<hr>
+Methods inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><a name="Goal-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="Goal-__getstate__"><strong>__getstate__</strong></a>(self)</dt><dd><span class="code">Hook&nbsp;to&nbsp;allow&nbsp;choosing&nbsp;the&nbsp;attributes&nbsp;to&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="Goal-__hash__"><strong>__hash__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;hash(self).</span></dd></dl>
+
+<dl><dt><a name="Goal-__init__"><strong>__init__</strong></a>(self, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Goal-__reduce__"><strong>__reduce__</strong></a>(self)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="Goal-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Goal-__setstate__"><strong>__setstate__</strong></a>(self, state)</dt></dl>
+
+<dl><dt>async <a name="Goal-adelete"><strong>adelete</strong></a>(self, using=None, keep_parents=False)</dt></dl>
+
+<dl><dt>async <a name="Goal-arefresh_from_db"><strong>arefresh_from_db</strong></a>(self, using=None, fields=None, from_queryset=None)</dt></dl>
+
+<dl><dt>async <a name="Goal-asave"><strong>asave</strong></a>(self, *, force_insert=False, force_update=False, using=None, update_fields=None)</dt></dl>
+
+<dl><dt><a name="Goal-clean"><strong>clean</strong></a>(self)</dt><dd><span class="code">Hook&nbsp;for&nbsp;doing&nbsp;any&nbsp;extra&nbsp;model-wide&nbsp;validation&nbsp;after&nbsp;<a href="#Goal-clean">clean</a>()&nbsp;has&nbsp;been<br>
+called&nbsp;on&nbsp;every&nbsp;field&nbsp;by&nbsp;self.<strong>clean_fields</strong>.&nbsp;Any&nbsp;ValidationError&nbsp;raised<br>
+by&nbsp;this&nbsp;method&nbsp;will&nbsp;not&nbsp;be&nbsp;associated&nbsp;with&nbsp;a&nbsp;particular&nbsp;field;&nbsp;it&nbsp;will<br>
+have&nbsp;a&nbsp;special-case&nbsp;association&nbsp;with&nbsp;the&nbsp;field&nbsp;defined&nbsp;by<br>
+NON_FIELD_ERRORS.</span></dd></dl>
+
+<dl><dt><a name="Goal-clean_fields"><strong>clean_fields</strong></a>(self, exclude=None)</dt><dd><span class="code">Clean&nbsp;all&nbsp;fields&nbsp;and&nbsp;raise&nbsp;a&nbsp;ValidationError&nbsp;containing&nbsp;a&nbsp;dict<br>
+of&nbsp;all&nbsp;validation&nbsp;errors&nbsp;if&nbsp;any&nbsp;occur.</span></dd></dl>
+
+<dl><dt><a name="Goal-date_error_message"><strong>date_error_message</strong></a>(self, lookup_type, field_name, unique_for)</dt></dl>
+
+<dl><dt><a name="Goal-delete"><strong>delete</strong></a>(self, using=None, keep_parents=False)</dt></dl>
+
+<dl><dt><a name="Goal-full_clean"><strong>full_clean</strong></a>(self, exclude=None, validate_unique=True, validate_constraints=True)</dt><dd><span class="code">Call&nbsp;<a href="#Goal-clean_fields">clean_fields</a>(),&nbsp;<a href="#Goal-clean">clean</a>(),&nbsp;<a href="#Goal-validate_unique">validate_unique</a>(),&nbsp;and<br>
+<a href="#Goal-validate_constraints">validate_constraints</a>()&nbsp;on&nbsp;the&nbsp;model.&nbsp;Raise&nbsp;a&nbsp;ValidationError&nbsp;for&nbsp;any<br>
+errors&nbsp;that&nbsp;occur.</span></dd></dl>
+
+<dl><dt><a name="Goal-get_constraints"><strong>get_constraints</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Goal-get_deferred_fields"><strong>get_deferred_fields</strong></a>(self)</dt><dd><span class="code">Return&nbsp;a&nbsp;set&nbsp;containing&nbsp;names&nbsp;of&nbsp;deferred&nbsp;fields&nbsp;for&nbsp;this&nbsp;instance.</span></dd></dl>
+
+<dl><dt><a name="Goal-prepare_database_save"><strong>prepare_database_save</strong></a>(self, field)</dt></dl>
+
+<dl><dt><a name="Goal-refresh_from_db"><strong>refresh_from_db</strong></a>(self, using=None, fields=None, from_queryset=None)</dt><dd><span class="code">Reload&nbsp;field&nbsp;values&nbsp;from&nbsp;the&nbsp;database.<br>
+&nbsp;<br>
+By&nbsp;default,&nbsp;the&nbsp;reloading&nbsp;happens&nbsp;from&nbsp;the&nbsp;database&nbsp;this&nbsp;instance&nbsp;was<br>
+loaded&nbsp;from,&nbsp;or&nbsp;by&nbsp;the&nbsp;read&nbsp;router&nbsp;if&nbsp;this&nbsp;instance&nbsp;wasn't&nbsp;loaded&nbsp;from<br>
+any&nbsp;database.&nbsp;The&nbsp;using&nbsp;parameter&nbsp;will&nbsp;override&nbsp;the&nbsp;default.<br>
+&nbsp;<br>
+Fields&nbsp;can&nbsp;be&nbsp;used&nbsp;to&nbsp;specify&nbsp;which&nbsp;fields&nbsp;to&nbsp;reload.&nbsp;The&nbsp;fields<br>
+should&nbsp;be&nbsp;an&nbsp;iterable&nbsp;of&nbsp;field&nbsp;attnames.&nbsp;If&nbsp;fields&nbsp;is&nbsp;None,&nbsp;then<br>
+all&nbsp;non-deferred&nbsp;fields&nbsp;are&nbsp;reloaded.<br>
+&nbsp;<br>
+When&nbsp;accessing&nbsp;deferred&nbsp;fields&nbsp;of&nbsp;an&nbsp;instance,&nbsp;the&nbsp;deferred&nbsp;loading<br>
+of&nbsp;the&nbsp;field&nbsp;will&nbsp;call&nbsp;this&nbsp;method.</span></dd></dl>
+
+<dl><dt><a name="Goal-save"><strong>save</strong></a>(self, *, force_insert=False, force_update=False, using=None, update_fields=None)</dt><dd><span class="code">Save&nbsp;the&nbsp;current&nbsp;instance.&nbsp;Override&nbsp;this&nbsp;in&nbsp;a&nbsp;subclass&nbsp;if&nbsp;you&nbsp;want&nbsp;to<br>
+control&nbsp;the&nbsp;saving&nbsp;process.<br>
+&nbsp;<br>
+The&nbsp;'force_insert'&nbsp;and&nbsp;'force_update'&nbsp;parameters&nbsp;can&nbsp;be&nbsp;used&nbsp;to&nbsp;insist<br>
+that&nbsp;the&nbsp;"save"&nbsp;must&nbsp;be&nbsp;an&nbsp;SQL&nbsp;insert&nbsp;or&nbsp;update&nbsp;(or&nbsp;equivalent&nbsp;for<br>
+non-SQL&nbsp;backends),&nbsp;respectively.&nbsp;Normally,&nbsp;they&nbsp;should&nbsp;not&nbsp;be&nbsp;set.</span></dd></dl>
+
+<dl><dt><a name="Goal-save_base"><strong>save_base</strong></a>(self, raw=False, force_insert=False, force_update=False, using=None, update_fields=None)</dt><dd><span class="code">Handle&nbsp;the&nbsp;parts&nbsp;of&nbsp;saving&nbsp;which&nbsp;should&nbsp;be&nbsp;done&nbsp;only&nbsp;once&nbsp;per&nbsp;save,<br>
+yet&nbsp;need&nbsp;to&nbsp;be&nbsp;done&nbsp;in&nbsp;raw&nbsp;saves,&nbsp;too.&nbsp;This&nbsp;includes&nbsp;some&nbsp;sanity<br>
+checks&nbsp;and&nbsp;signal&nbsp;sending.<br>
+&nbsp;<br>
+The&nbsp;'raw'&nbsp;argument&nbsp;is&nbsp;telling&nbsp;save_base&nbsp;not&nbsp;to&nbsp;save&nbsp;any&nbsp;parent<br>
+models&nbsp;and&nbsp;not&nbsp;to&nbsp;do&nbsp;any&nbsp;changes&nbsp;to&nbsp;the&nbsp;values&nbsp;before&nbsp;save.&nbsp;This<br>
+is&nbsp;used&nbsp;by&nbsp;fixture&nbsp;loading.</span></dd></dl>
+
+<dl><dt><a name="Goal-serializable_value"><strong>serializable_value</strong></a>(self, field_name)</dt><dd><span class="code">Return&nbsp;the&nbsp;value&nbsp;of&nbsp;the&nbsp;field&nbsp;name&nbsp;for&nbsp;this&nbsp;instance.&nbsp;If&nbsp;the&nbsp;field&nbsp;is<br>
+a&nbsp;foreign&nbsp;key,&nbsp;return&nbsp;the&nbsp;id&nbsp;value&nbsp;instead&nbsp;of&nbsp;the&nbsp;object.&nbsp;If&nbsp;there's<br>
+no&nbsp;Field&nbsp;object&nbsp;with&nbsp;this&nbsp;name&nbsp;on&nbsp;the&nbsp;model,&nbsp;return&nbsp;the&nbsp;model<br>
+attribute's&nbsp;value.<br>
+&nbsp;<br>
+Used&nbsp;to&nbsp;serialize&nbsp;a&nbsp;field's&nbsp;value&nbsp;(in&nbsp;the&nbsp;serializer,&nbsp;or&nbsp;form&nbsp;output,<br>
+for&nbsp;example).&nbsp;Normally,&nbsp;you&nbsp;would&nbsp;just&nbsp;access&nbsp;the&nbsp;attribute&nbsp;directly<br>
+and&nbsp;not&nbsp;use&nbsp;this&nbsp;method.</span></dd></dl>
+
+<dl><dt><a name="Goal-unique_error_message"><strong>unique_error_message</strong></a>(self, model_class, unique_check)</dt></dl>
+
+<dl><dt><a name="Goal-validate_constraints"><strong>validate_constraints</strong></a>(self, exclude=None)</dt></dl>
+
+<dl><dt><a name="Goal-validate_unique"><strong>validate_unique</strong></a>(self, exclude=None)</dt><dd><span class="code">Check&nbsp;unique&nbsp;constraints&nbsp;on&nbsp;the&nbsp;model&nbsp;and&nbsp;raise&nbsp;ValidationError&nbsp;if&nbsp;any<br>
+failed.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><a name="Goal-check"><strong>check</strong></a>(**kwargs)</dt></dl>
+
+<dl><dt><a name="Goal-from_db"><strong>from_db</strong></a>(db, field_names, values)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><strong>pk</strong></dt>
+</dl>
+<hr>
+Class methods inherited from <a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a>:<br>
+<dl><dt><a name="Goal-__init_subclass__"><strong>__init_subclass__</strong></a>(**kwargs)</dt><dd><span class="code">This&nbsp;method&nbsp;is&nbsp;called&nbsp;when&nbsp;a&nbsp;class&nbsp;is&nbsp;subclassed.<br>
+&nbsp;<br>
+The&nbsp;default&nbsp;implementation&nbsp;does&nbsp;nothing.&nbsp;It&nbsp;may&nbsp;be<br>
+overridden&nbsp;to&nbsp;extend&nbsp;subclasses.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Notification">class <strong>Notification</strong></a>(<a href="django.db.models.base.html#Model">django.db.models.base.Model</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Notification">Notification</a>(*args,&nbsp;**kwargs)<br>
+&nbsp;<br>
+Stores&nbsp;system&nbsp;notifications&nbsp;for&nbsp;users,&nbsp;such&nbsp;as&nbsp;budget&nbsp;warnings&nbsp;or&nbsp;goal&nbsp;completions.<br>
+Tracks&nbsp;whether&nbsp;the&nbsp;notification&nbsp;has&nbsp;been&nbsp;read&nbsp;and&nbsp;includes&nbsp;an&nbsp;icon&nbsp;for&nbsp;visual&nbsp;display.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="core.models.html#Notification">Notification</a></dd>
+<dd><a href="django.db.models.base.html#Model">django.db.models.base.Model</a></dd>
+<dd><a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Notification-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<strong>created_at</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<dl><dt><a name="Notification-get_next_by_created_at"><strong>get_next_by_created_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: created_at&gt;, is_next=True, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Notification-get_previous_by_created_at"><strong>get_previous_by_created_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: created_at&gt;, is_next=False, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<strong>icon</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>icon_color</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>id</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>is_read</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>message</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>title</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>user</strong></dt>
+</dl>
+<dl><dt><strong>user_id</strong></dt>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>DoesNotExist</strong> = &lt;class 'core.models.Notification.DoesNotExist'&gt;</dl>
+
+<dl><dt><strong>MultipleObjectsReturned</strong> = &lt;class 'core.models.Notification.MultipleObjectsReturned'&gt;</dl>
+
+<dl><dt><strong>NotUpdated</strong> = &lt;class 'core.models.Notification.NotUpdated'&gt;</dl>
+
+<dl><dt><strong>objects</strong> = &lt;django.db.models.manager.Manager object&gt;</dl>
+
+<hr>
+Methods inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><a name="Notification-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="Notification-__getstate__"><strong>__getstate__</strong></a>(self)</dt><dd><span class="code">Hook&nbsp;to&nbsp;allow&nbsp;choosing&nbsp;the&nbsp;attributes&nbsp;to&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="Notification-__hash__"><strong>__hash__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;hash(self).</span></dd></dl>
+
+<dl><dt><a name="Notification-__init__"><strong>__init__</strong></a>(self, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Notification-__reduce__"><strong>__reduce__</strong></a>(self)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="Notification-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Notification-__setstate__"><strong>__setstate__</strong></a>(self, state)</dt></dl>
+
+<dl><dt>async <a name="Notification-adelete"><strong>adelete</strong></a>(self, using=None, keep_parents=False)</dt></dl>
+
+<dl><dt>async <a name="Notification-arefresh_from_db"><strong>arefresh_from_db</strong></a>(self, using=None, fields=None, from_queryset=None)</dt></dl>
+
+<dl><dt>async <a name="Notification-asave"><strong>asave</strong></a>(self, *, force_insert=False, force_update=False, using=None, update_fields=None)</dt></dl>
+
+<dl><dt><a name="Notification-clean"><strong>clean</strong></a>(self)</dt><dd><span class="code">Hook&nbsp;for&nbsp;doing&nbsp;any&nbsp;extra&nbsp;model-wide&nbsp;validation&nbsp;after&nbsp;<a href="#Notification-clean">clean</a>()&nbsp;has&nbsp;been<br>
+called&nbsp;on&nbsp;every&nbsp;field&nbsp;by&nbsp;self.<strong>clean_fields</strong>.&nbsp;Any&nbsp;ValidationError&nbsp;raised<br>
+by&nbsp;this&nbsp;method&nbsp;will&nbsp;not&nbsp;be&nbsp;associated&nbsp;with&nbsp;a&nbsp;particular&nbsp;field;&nbsp;it&nbsp;will<br>
+have&nbsp;a&nbsp;special-case&nbsp;association&nbsp;with&nbsp;the&nbsp;field&nbsp;defined&nbsp;by<br>
+NON_FIELD_ERRORS.</span></dd></dl>
+
+<dl><dt><a name="Notification-clean_fields"><strong>clean_fields</strong></a>(self, exclude=None)</dt><dd><span class="code">Clean&nbsp;all&nbsp;fields&nbsp;and&nbsp;raise&nbsp;a&nbsp;ValidationError&nbsp;containing&nbsp;a&nbsp;dict<br>
+of&nbsp;all&nbsp;validation&nbsp;errors&nbsp;if&nbsp;any&nbsp;occur.</span></dd></dl>
+
+<dl><dt><a name="Notification-date_error_message"><strong>date_error_message</strong></a>(self, lookup_type, field_name, unique_for)</dt></dl>
+
+<dl><dt><a name="Notification-delete"><strong>delete</strong></a>(self, using=None, keep_parents=False)</dt></dl>
+
+<dl><dt><a name="Notification-full_clean"><strong>full_clean</strong></a>(self, exclude=None, validate_unique=True, validate_constraints=True)</dt><dd><span class="code">Call&nbsp;<a href="#Notification-clean_fields">clean_fields</a>(),&nbsp;<a href="#Notification-clean">clean</a>(),&nbsp;<a href="#Notification-validate_unique">validate_unique</a>(),&nbsp;and<br>
+<a href="#Notification-validate_constraints">validate_constraints</a>()&nbsp;on&nbsp;the&nbsp;model.&nbsp;Raise&nbsp;a&nbsp;ValidationError&nbsp;for&nbsp;any<br>
+errors&nbsp;that&nbsp;occur.</span></dd></dl>
+
+<dl><dt><a name="Notification-get_constraints"><strong>get_constraints</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Notification-get_deferred_fields"><strong>get_deferred_fields</strong></a>(self)</dt><dd><span class="code">Return&nbsp;a&nbsp;set&nbsp;containing&nbsp;names&nbsp;of&nbsp;deferred&nbsp;fields&nbsp;for&nbsp;this&nbsp;instance.</span></dd></dl>
+
+<dl><dt><a name="Notification-prepare_database_save"><strong>prepare_database_save</strong></a>(self, field)</dt></dl>
+
+<dl><dt><a name="Notification-refresh_from_db"><strong>refresh_from_db</strong></a>(self, using=None, fields=None, from_queryset=None)</dt><dd><span class="code">Reload&nbsp;field&nbsp;values&nbsp;from&nbsp;the&nbsp;database.<br>
+&nbsp;<br>
+By&nbsp;default,&nbsp;the&nbsp;reloading&nbsp;happens&nbsp;from&nbsp;the&nbsp;database&nbsp;this&nbsp;instance&nbsp;was<br>
+loaded&nbsp;from,&nbsp;or&nbsp;by&nbsp;the&nbsp;read&nbsp;router&nbsp;if&nbsp;this&nbsp;instance&nbsp;wasn't&nbsp;loaded&nbsp;from<br>
+any&nbsp;database.&nbsp;The&nbsp;using&nbsp;parameter&nbsp;will&nbsp;override&nbsp;the&nbsp;default.<br>
+&nbsp;<br>
+Fields&nbsp;can&nbsp;be&nbsp;used&nbsp;to&nbsp;specify&nbsp;which&nbsp;fields&nbsp;to&nbsp;reload.&nbsp;The&nbsp;fields<br>
+should&nbsp;be&nbsp;an&nbsp;iterable&nbsp;of&nbsp;field&nbsp;attnames.&nbsp;If&nbsp;fields&nbsp;is&nbsp;None,&nbsp;then<br>
+all&nbsp;non-deferred&nbsp;fields&nbsp;are&nbsp;reloaded.<br>
+&nbsp;<br>
+When&nbsp;accessing&nbsp;deferred&nbsp;fields&nbsp;of&nbsp;an&nbsp;instance,&nbsp;the&nbsp;deferred&nbsp;loading<br>
+of&nbsp;the&nbsp;field&nbsp;will&nbsp;call&nbsp;this&nbsp;method.</span></dd></dl>
+
+<dl><dt><a name="Notification-save"><strong>save</strong></a>(self, *, force_insert=False, force_update=False, using=None, update_fields=None)</dt><dd><span class="code">Save&nbsp;the&nbsp;current&nbsp;instance.&nbsp;Override&nbsp;this&nbsp;in&nbsp;a&nbsp;subclass&nbsp;if&nbsp;you&nbsp;want&nbsp;to<br>
+control&nbsp;the&nbsp;saving&nbsp;process.<br>
+&nbsp;<br>
+The&nbsp;'force_insert'&nbsp;and&nbsp;'force_update'&nbsp;parameters&nbsp;can&nbsp;be&nbsp;used&nbsp;to&nbsp;insist<br>
+that&nbsp;the&nbsp;"save"&nbsp;must&nbsp;be&nbsp;an&nbsp;SQL&nbsp;insert&nbsp;or&nbsp;update&nbsp;(or&nbsp;equivalent&nbsp;for<br>
+non-SQL&nbsp;backends),&nbsp;respectively.&nbsp;Normally,&nbsp;they&nbsp;should&nbsp;not&nbsp;be&nbsp;set.</span></dd></dl>
+
+<dl><dt><a name="Notification-save_base"><strong>save_base</strong></a>(self, raw=False, force_insert=False, force_update=False, using=None, update_fields=None)</dt><dd><span class="code">Handle&nbsp;the&nbsp;parts&nbsp;of&nbsp;saving&nbsp;which&nbsp;should&nbsp;be&nbsp;done&nbsp;only&nbsp;once&nbsp;per&nbsp;save,<br>
+yet&nbsp;need&nbsp;to&nbsp;be&nbsp;done&nbsp;in&nbsp;raw&nbsp;saves,&nbsp;too.&nbsp;This&nbsp;includes&nbsp;some&nbsp;sanity<br>
+checks&nbsp;and&nbsp;signal&nbsp;sending.<br>
+&nbsp;<br>
+The&nbsp;'raw'&nbsp;argument&nbsp;is&nbsp;telling&nbsp;save_base&nbsp;not&nbsp;to&nbsp;save&nbsp;any&nbsp;parent<br>
+models&nbsp;and&nbsp;not&nbsp;to&nbsp;do&nbsp;any&nbsp;changes&nbsp;to&nbsp;the&nbsp;values&nbsp;before&nbsp;save.&nbsp;This<br>
+is&nbsp;used&nbsp;by&nbsp;fixture&nbsp;loading.</span></dd></dl>
+
+<dl><dt><a name="Notification-serializable_value"><strong>serializable_value</strong></a>(self, field_name)</dt><dd><span class="code">Return&nbsp;the&nbsp;value&nbsp;of&nbsp;the&nbsp;field&nbsp;name&nbsp;for&nbsp;this&nbsp;instance.&nbsp;If&nbsp;the&nbsp;field&nbsp;is<br>
+a&nbsp;foreign&nbsp;key,&nbsp;return&nbsp;the&nbsp;id&nbsp;value&nbsp;instead&nbsp;of&nbsp;the&nbsp;object.&nbsp;If&nbsp;there's<br>
+no&nbsp;Field&nbsp;object&nbsp;with&nbsp;this&nbsp;name&nbsp;on&nbsp;the&nbsp;model,&nbsp;return&nbsp;the&nbsp;model<br>
+attribute's&nbsp;value.<br>
+&nbsp;<br>
+Used&nbsp;to&nbsp;serialize&nbsp;a&nbsp;field's&nbsp;value&nbsp;(in&nbsp;the&nbsp;serializer,&nbsp;or&nbsp;form&nbsp;output,<br>
+for&nbsp;example).&nbsp;Normally,&nbsp;you&nbsp;would&nbsp;just&nbsp;access&nbsp;the&nbsp;attribute&nbsp;directly<br>
+and&nbsp;not&nbsp;use&nbsp;this&nbsp;method.</span></dd></dl>
+
+<dl><dt><a name="Notification-unique_error_message"><strong>unique_error_message</strong></a>(self, model_class, unique_check)</dt></dl>
+
+<dl><dt><a name="Notification-validate_constraints"><strong>validate_constraints</strong></a>(self, exclude=None)</dt></dl>
+
+<dl><dt><a name="Notification-validate_unique"><strong>validate_unique</strong></a>(self, exclude=None)</dt><dd><span class="code">Check&nbsp;unique&nbsp;constraints&nbsp;on&nbsp;the&nbsp;model&nbsp;and&nbsp;raise&nbsp;ValidationError&nbsp;if&nbsp;any<br>
+failed.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><a name="Notification-check"><strong>check</strong></a>(**kwargs)</dt></dl>
+
+<dl><dt><a name="Notification-from_db"><strong>from_db</strong></a>(db, field_names, values)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><strong>pk</strong></dt>
+</dl>
+<hr>
+Class methods inherited from <a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a>:<br>
+<dl><dt><a name="Notification-__init_subclass__"><strong>__init_subclass__</strong></a>(**kwargs)</dt><dd><span class="code">This&nbsp;method&nbsp;is&nbsp;called&nbsp;when&nbsp;a&nbsp;class&nbsp;is&nbsp;subclassed.<br>
+&nbsp;<br>
+The&nbsp;default&nbsp;implementation&nbsp;does&nbsp;nothing.&nbsp;It&nbsp;may&nbsp;be<br>
+overridden&nbsp;to&nbsp;extend&nbsp;subclasses.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Transaction">class <strong>Transaction</strong></a>(<a href="django.db.models.base.html#Model">django.db.models.base.Model</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Transaction">Transaction</a>(*args,&nbsp;**kwargs)<br>
+&nbsp;<br>
+Stores&nbsp;a&nbsp;single&nbsp;financial&nbsp;transaction&nbsp;(income&nbsp;or&nbsp;expense)&nbsp;linked&nbsp;to&nbsp;a&nbsp;user&nbsp;and&nbsp;category.<br>
+Each&nbsp;transaction&nbsp;has&nbsp;an&nbsp;amount,&nbsp;date,&nbsp;and&nbsp;optional&nbsp;description.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="core.models.html#Transaction">Transaction</a></dd>
+<dd><a href="django.db.models.base.html#Model">django.db.models.base.Model</a></dd>
+<dd><a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Transaction-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<strong>amount</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>created_at</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>date</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>description</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<dl><dt><a name="Transaction-get_next_by_created_at"><strong>get_next_by_created_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: created_at&gt;, is_next=True, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Transaction-get_next_by_date"><strong>get_next_by_date</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateField: date&gt;, is_next=True, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Transaction-get_next_by_updated_at"><strong>get_next_by_updated_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: updated_at&gt;, is_next=True, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Transaction-get_previous_by_created_at"><strong>get_previous_by_created_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: created_at&gt;, is_next=False, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Transaction-get_previous_by_date"><strong>get_previous_by_date</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateField: date&gt;, is_next=False, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<dl><dt><a name="Transaction-get_previous_by_updated_at"><strong>get_previous_by_updated_at</strong></a> = _method(self, *, field=&lt;django.db.models.fields.DateTimeField: updated_at&gt;, is_next=False, **kwargs)<span class="grey"><span class="heading-text"> from functools.partialmethod._make_unbound_method.<locals></span></span></dt></dl>
+
+<strong>id</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<strong>updated_at</strong> = &lt;django.db.models.query_utils.DeferredAttribute object&gt;
+<hr>
+Readonly properties defined here:<br>
+<dl><dt><strong>type</strong></dt>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>category</strong></dt>
+</dl>
+<dl><dt><strong>category_id</strong></dt>
+</dl>
+<dl><dt><strong>user</strong></dt>
+</dl>
+<dl><dt><strong>user_id</strong></dt>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>DoesNotExist</strong> = &lt;class 'core.models.Transaction.DoesNotExist'&gt;</dl>
+
+<dl><dt><strong>MultipleObjectsReturned</strong> = &lt;class 'core.models.Transaction.MultipleObjectsReturned'&gt;</dl>
+
+<dl><dt><strong>NotUpdated</strong> = &lt;class 'core.models.Transaction.NotUpdated'&gt;</dl>
+
+<dl><dt><strong>objects</strong> = &lt;django.db.models.manager.Manager object&gt;</dl>
+
+<hr>
+Methods inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><a name="Transaction-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="Transaction-__getstate__"><strong>__getstate__</strong></a>(self)</dt><dd><span class="code">Hook&nbsp;to&nbsp;allow&nbsp;choosing&nbsp;the&nbsp;attributes&nbsp;to&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="Transaction-__hash__"><strong>__hash__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;hash(self).</span></dd></dl>
+
+<dl><dt><a name="Transaction-__init__"><strong>__init__</strong></a>(self, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(<a href="#Transaction-type">type</a>(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Transaction-__reduce__"><strong>__reduce__</strong></a>(self)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="Transaction-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Transaction-__setstate__"><strong>__setstate__</strong></a>(self, state)</dt></dl>
+
+<dl><dt>async <a name="Transaction-adelete"><strong>adelete</strong></a>(self, using=None, keep_parents=False)</dt></dl>
+
+<dl><dt>async <a name="Transaction-arefresh_from_db"><strong>arefresh_from_db</strong></a>(self, using=None, fields=None, from_queryset=None)</dt></dl>
+
+<dl><dt>async <a name="Transaction-asave"><strong>asave</strong></a>(self, *, force_insert=False, force_update=False, using=None, update_fields=None)</dt></dl>
+
+<dl><dt><a name="Transaction-clean"><strong>clean</strong></a>(self)</dt><dd><span class="code">Hook&nbsp;for&nbsp;doing&nbsp;any&nbsp;extra&nbsp;model-wide&nbsp;validation&nbsp;after&nbsp;<a href="#Transaction-clean">clean</a>()&nbsp;has&nbsp;been<br>
+called&nbsp;on&nbsp;every&nbsp;field&nbsp;by&nbsp;self.<strong>clean_fields</strong>.&nbsp;Any&nbsp;ValidationError&nbsp;raised<br>
+by&nbsp;this&nbsp;method&nbsp;will&nbsp;not&nbsp;be&nbsp;associated&nbsp;with&nbsp;a&nbsp;particular&nbsp;field;&nbsp;it&nbsp;will<br>
+have&nbsp;a&nbsp;special-case&nbsp;association&nbsp;with&nbsp;the&nbsp;field&nbsp;defined&nbsp;by<br>
+NON_FIELD_ERRORS.</span></dd></dl>
+
+<dl><dt><a name="Transaction-clean_fields"><strong>clean_fields</strong></a>(self, exclude=None)</dt><dd><span class="code">Clean&nbsp;all&nbsp;fields&nbsp;and&nbsp;raise&nbsp;a&nbsp;ValidationError&nbsp;containing&nbsp;a&nbsp;dict<br>
+of&nbsp;all&nbsp;validation&nbsp;errors&nbsp;if&nbsp;any&nbsp;occur.</span></dd></dl>
+
+<dl><dt><a name="Transaction-date_error_message"><strong>date_error_message</strong></a>(self, lookup_type, field_name, unique_for)</dt></dl>
+
+<dl><dt><a name="Transaction-delete"><strong>delete</strong></a>(self, using=None, keep_parents=False)</dt></dl>
+
+<dl><dt><a name="Transaction-full_clean"><strong>full_clean</strong></a>(self, exclude=None, validate_unique=True, validate_constraints=True)</dt><dd><span class="code">Call&nbsp;<a href="#Transaction-clean_fields">clean_fields</a>(),&nbsp;<a href="#Transaction-clean">clean</a>(),&nbsp;<a href="#Transaction-validate_unique">validate_unique</a>(),&nbsp;and<br>
+<a href="#Transaction-validate_constraints">validate_constraints</a>()&nbsp;on&nbsp;the&nbsp;model.&nbsp;Raise&nbsp;a&nbsp;ValidationError&nbsp;for&nbsp;any<br>
+errors&nbsp;that&nbsp;occur.</span></dd></dl>
+
+<dl><dt><a name="Transaction-get_constraints"><strong>get_constraints</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Transaction-get_deferred_fields"><strong>get_deferred_fields</strong></a>(self)</dt><dd><span class="code">Return&nbsp;a&nbsp;set&nbsp;containing&nbsp;names&nbsp;of&nbsp;deferred&nbsp;fields&nbsp;for&nbsp;this&nbsp;instance.</span></dd></dl>
+
+<dl><dt><a name="Transaction-prepare_database_save"><strong>prepare_database_save</strong></a>(self, field)</dt></dl>
+
+<dl><dt><a name="Transaction-refresh_from_db"><strong>refresh_from_db</strong></a>(self, using=None, fields=None, from_queryset=None)</dt><dd><span class="code">Reload&nbsp;field&nbsp;values&nbsp;from&nbsp;the&nbsp;database.<br>
+&nbsp;<br>
+By&nbsp;default,&nbsp;the&nbsp;reloading&nbsp;happens&nbsp;from&nbsp;the&nbsp;database&nbsp;this&nbsp;instance&nbsp;was<br>
+loaded&nbsp;from,&nbsp;or&nbsp;by&nbsp;the&nbsp;read&nbsp;router&nbsp;if&nbsp;this&nbsp;instance&nbsp;wasn't&nbsp;loaded&nbsp;from<br>
+any&nbsp;database.&nbsp;The&nbsp;using&nbsp;parameter&nbsp;will&nbsp;override&nbsp;the&nbsp;default.<br>
+&nbsp;<br>
+Fields&nbsp;can&nbsp;be&nbsp;used&nbsp;to&nbsp;specify&nbsp;which&nbsp;fields&nbsp;to&nbsp;reload.&nbsp;The&nbsp;fields<br>
+should&nbsp;be&nbsp;an&nbsp;iterable&nbsp;of&nbsp;field&nbsp;attnames.&nbsp;If&nbsp;fields&nbsp;is&nbsp;None,&nbsp;then<br>
+all&nbsp;non-deferred&nbsp;fields&nbsp;are&nbsp;reloaded.<br>
+&nbsp;<br>
+When&nbsp;accessing&nbsp;deferred&nbsp;fields&nbsp;of&nbsp;an&nbsp;instance,&nbsp;the&nbsp;deferred&nbsp;loading<br>
+of&nbsp;the&nbsp;field&nbsp;will&nbsp;call&nbsp;this&nbsp;method.</span></dd></dl>
+
+<dl><dt><a name="Transaction-save"><strong>save</strong></a>(self, *, force_insert=False, force_update=False, using=None, update_fields=None)</dt><dd><span class="code">Save&nbsp;the&nbsp;current&nbsp;instance.&nbsp;Override&nbsp;this&nbsp;in&nbsp;a&nbsp;subclass&nbsp;if&nbsp;you&nbsp;want&nbsp;to<br>
+control&nbsp;the&nbsp;saving&nbsp;process.<br>
+&nbsp;<br>
+The&nbsp;'force_insert'&nbsp;and&nbsp;'force_update'&nbsp;parameters&nbsp;can&nbsp;be&nbsp;used&nbsp;to&nbsp;insist<br>
+that&nbsp;the&nbsp;"save"&nbsp;must&nbsp;be&nbsp;an&nbsp;SQL&nbsp;insert&nbsp;or&nbsp;update&nbsp;(or&nbsp;equivalent&nbsp;for<br>
+non-SQL&nbsp;backends),&nbsp;respectively.&nbsp;Normally,&nbsp;they&nbsp;should&nbsp;not&nbsp;be&nbsp;set.</span></dd></dl>
+
+<dl><dt><a name="Transaction-save_base"><strong>save_base</strong></a>(self, raw=False, force_insert=False, force_update=False, using=None, update_fields=None)</dt><dd><span class="code">Handle&nbsp;the&nbsp;parts&nbsp;of&nbsp;saving&nbsp;which&nbsp;should&nbsp;be&nbsp;done&nbsp;only&nbsp;once&nbsp;per&nbsp;save,<br>
+yet&nbsp;need&nbsp;to&nbsp;be&nbsp;done&nbsp;in&nbsp;raw&nbsp;saves,&nbsp;too.&nbsp;This&nbsp;includes&nbsp;some&nbsp;sanity<br>
+checks&nbsp;and&nbsp;signal&nbsp;sending.<br>
+&nbsp;<br>
+The&nbsp;'raw'&nbsp;argument&nbsp;is&nbsp;telling&nbsp;save_base&nbsp;not&nbsp;to&nbsp;save&nbsp;any&nbsp;parent<br>
+models&nbsp;and&nbsp;not&nbsp;to&nbsp;do&nbsp;any&nbsp;changes&nbsp;to&nbsp;the&nbsp;values&nbsp;before&nbsp;save.&nbsp;This<br>
+is&nbsp;used&nbsp;by&nbsp;fixture&nbsp;loading.</span></dd></dl>
+
+<dl><dt><a name="Transaction-serializable_value"><strong>serializable_value</strong></a>(self, field_name)</dt><dd><span class="code">Return&nbsp;the&nbsp;value&nbsp;of&nbsp;the&nbsp;field&nbsp;name&nbsp;for&nbsp;this&nbsp;instance.&nbsp;If&nbsp;the&nbsp;field&nbsp;is<br>
+a&nbsp;foreign&nbsp;key,&nbsp;return&nbsp;the&nbsp;id&nbsp;value&nbsp;instead&nbsp;of&nbsp;the&nbsp;object.&nbsp;If&nbsp;there's<br>
+no&nbsp;Field&nbsp;object&nbsp;with&nbsp;this&nbsp;name&nbsp;on&nbsp;the&nbsp;model,&nbsp;return&nbsp;the&nbsp;model<br>
+attribute's&nbsp;value.<br>
+&nbsp;<br>
+Used&nbsp;to&nbsp;serialize&nbsp;a&nbsp;field's&nbsp;value&nbsp;(in&nbsp;the&nbsp;serializer,&nbsp;or&nbsp;form&nbsp;output,<br>
+for&nbsp;example).&nbsp;Normally,&nbsp;you&nbsp;would&nbsp;just&nbsp;access&nbsp;the&nbsp;attribute&nbsp;directly<br>
+and&nbsp;not&nbsp;use&nbsp;this&nbsp;method.</span></dd></dl>
+
+<dl><dt><a name="Transaction-unique_error_message"><strong>unique_error_message</strong></a>(self, model_class, unique_check)</dt></dl>
+
+<dl><dt><a name="Transaction-validate_constraints"><strong>validate_constraints</strong></a>(self, exclude=None)</dt></dl>
+
+<dl><dt><a name="Transaction-validate_unique"><strong>validate_unique</strong></a>(self, exclude=None)</dt><dd><span class="code">Check&nbsp;unique&nbsp;constraints&nbsp;on&nbsp;the&nbsp;model&nbsp;and&nbsp;raise&nbsp;ValidationError&nbsp;if&nbsp;any<br>
+failed.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><a name="Transaction-check"><strong>check</strong></a>(**kwargs)</dt></dl>
+
+<dl><dt><a name="Transaction-from_db"><strong>from_db</strong></a>(db, field_names, values)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="django.db.models.base.html#Model">django.db.models.base.Model</a>:<br>
+<dl><dt><strong>pk</strong></dt>
+</dl>
+<hr>
+Class methods inherited from <a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a>:<br>
+<dl><dt><a name="Transaction-__init_subclass__"><strong>__init_subclass__</strong></a>(**kwargs)</dt><dd><span class="code">This&nbsp;method&nbsp;is&nbsp;called&nbsp;when&nbsp;a&nbsp;class&nbsp;is&nbsp;subclassed.<br>
+&nbsp;<br>
+The&nbsp;default&nbsp;implementation&nbsp;does&nbsp;nothing.&nbsp;It&nbsp;may&nbsp;be<br>
+overridden&nbsp;to&nbsp;extend&nbsp;subclasses.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="django.db.models.utils.html#AltersData">django.db.models.utils.AltersData</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

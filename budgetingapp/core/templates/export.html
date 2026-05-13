@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Export Data</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <style>
+        .export-list { max-width: 800px; margin: 0 auto; }
+        .export-card {
+            background: var(--card-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s, background-color 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        .export-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .export-left { display: flex; align-items: center; gap: 15px; }
+        .export-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+        .export-icon .material-icons { font-size: 24px; }
+        .export-icon.blue { background: var(--info-light, #e3f2fd); color: #1565c0; }
+        .export-icon.red { background: var(--danger-light, #ffebee); color: var(--danger-color); }
+        .export-icon.green { background: var(--primary-light, #e8f5e9); color: var(--primary-color); }
+        .export-icon.purple { background: #f3e5f5; color: #7b1fa2; }
+        .export-left h4 { margin: 0 0 5px 0; color: var(--text-color); }
+        .export-left p { margin: 0; color: var(--text-muted); font-size: 14px; }
+        .export-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+        .export-btn:hover { background: var(--primary-hover); }
+        
+        /* Export Note - Fixed for dark mode */
+        .export-note {
+            background: var(--warning-light, #fff8e1);
+            border-left: 4px solid var(--warning-color);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .export-note .material-icons { 
+            color: var(--warning-color); 
+        }
+        .export-note strong {
+            font-weight: 600;
+        }
+        
+        /* Dark mode override for export note */
+        body.dark-mode .export-note {
+            background: #2a2a1a;
+            border-left-color: #ff9800;
+            color: #f9fafb;
+        }
+        body.dark-mode .export-note .material-icons {
+            color: #ff9800;
+        }
+        
+        /* Dark mode for export icons */
+        body.dark-mode .export-icon.blue {
+            background: #0d2b3e;
+            color: #64b5f6;
+        }
+        body.dark-mode .export-icon.red {
+            background: #3d1a1a;
+            color: #ef5350;
+        }
+        body.dark-mode .export-icon.green {
+            background: #1a2e1a;
+            color: #66bb6a;
+        }
+        body.dark-mode .export-icon.purple {
+            background: #2a1a3e;
+            color: #ce93d8;
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <h2>Budget Manager</h2>
+            <nav>
+                <a href="{% url 'dashboard' %}"><span class="material-icons">dashboard</span> Dashboard</a>
+                <a href="{% url 'transactions' %}"><span class="material-icons">receipt</span> Transactions</a>
+                <a href="{% url 'budgets' %}"><span class="material-icons">calculate</span> Budgets</a>
+                <a href="{% url 'goals' %}"><span class="material-icons">flag</span> Goals</a>
+                <a href="{% url 'reports' %}"><span class="material-icons">bar_chart</span> Reports</a>
+                <a href="{% url 'ai_recommendations' %}"><span class="material-icons">psychology</span> AI Insights</a>
+                <a href="{% url 'notifications' %}"><span class="material-icons">notifications</span> Notifications</a>
+                <a href="{% url 'categories' %}"><span class="material-icons">category</span> Categories</a>
+                <a href="{% url 'profile' %}"><span class="material-icons">person</span> Profile & Settings</a>
+                <a href="{% url 'export' %}" class="active"><span class="material-icons">download</span> Export Data</a>
+            </nav>
+            <div class="sidebar-footer">
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn"><span class="material-icons">logout</span> Logout</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="topbar">
+                <h3>Export Data</h3>
+                <div class="topbar-right">
+                    <div class="search-box"><span class="material-icons">search</span><input type="text" placeholder="Search..."></div>
+                     <a href="{% url 'notifications' %}" class="notification-bell">
+                    <span class="material-icons">notifications_none</span>
+                    {% if unread_notifications_count > 0 %}
+                    <span class="badge">{{ unread_notifications_count }}</span>
+                    {% endif %}
+                </a>
+                    <button id="darkModeToggle" class="theme-btn"><span class="material-icons">dark_mode</span></button>
+                    <div class="divider"></div>
+                    <div class="user-info"><div class="avatar"><span class="material-icons">account_circle</span></div><span class="username">{{ request.user.username }}</span></div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="export-list">
+                    <div class="export-card">
+                        <div class="export-left"><div class="export-icon blue"><span class="material-icons">description</span></div><div><h4>Export Transactions</h4><p>Download all your transactions as CSV (Excel compatible)</p></div></div>
+                        <a href="{% url 'export_transactions' %}" class="export-btn"><span class="material-icons">download</span> Export CSV</a>
+                    </div>
+                    <div class="export-card">
+                        <div class="export-left"><div class="export-icon green"><span class="material-icons">calculate</span></div><div><h4>Export Budgets</h4><p>Download budget limits, spent amounts, and progress</p></div></div>
+                        <a href="{% url 'export_budgets' %}" class="export-btn"><span class="material-icons">download</span> Export CSV</a>
+                    </div>
+                    <div class="export-card">
+                        <div class="export-left"><div class="export-icon purple"><span class="material-icons">flag</span></div><div><h4>Export Goals</h4><p>Download your savings goals and progress</p></div></div>
+                        <a href="{% url 'export_goals' %}" class="export-btn"><span class="material-icons">download</span> Export CSV</a>
+                    </div>
+                    <div class="export-card">
+                        <div class="export-left"><div class="export-icon" style="background: var(--primary-light); color: var(--primary-color);"><span class="material-icons">backup</span></div><div><h4>Complete Data Backup</h4><p>Export everything as JSON for migration</p></div></div>
+                        <a href="{% url 'export_all' %}" class="export-btn"><span class="material-icons">cloud_download</span> Export All Data</a>
+                    </div>
+                    <div class="export-note">
+                        <span class="material-icons">info</span>
+                        <div><strong>Note:</strong> CSV files work with Excel/Google Sheets. JSON is for complete data migration.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile & Settings</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <style>
+        .profile-container { max-width: 600px; margin: 0 auto; }
+        .profile-card { background: var(--card-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); }
+        .profile-card h4 { margin-top: 0; margin-bottom: 20px; color: var(--text-color); border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; }
+        .profile-card label { display: block; margin-top: 15px; margin-bottom: 5px; font-weight: 600; color: var(--text-muted); }
+        .profile-card input, .profile-card select { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 14px; box-sizing: border-box; background: var(--bg-color); color: var(--text-color); }
+        .profile-card input:focus, .profile-card select:focus { outline: none; border-color: var(--primary-color); }
+        .save-container { text-align: center; }
+        .save-btn { background: var(--primary-color); color: white; border: none; padding: 12px 30px; border-radius: 6px; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .save-btn:hover { background: var(--primary-hover); }
+        .alert { padding: 12px; margin-bottom: 20px; border-radius: 6px; }
+        .alert-success { background-color: var(--success-color); color: white; }
+        .alert-error { background-color: var(--danger-color); color: white; }
+        .alert-info { background-color: var(--info-color, #1565c0); color: white; }
+        .info-text { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+        hr { margin: 20px 0; border: none; border-top: 1px solid var(--border-color); }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <h2>Budget Manager</h2>
+            <nav>
+                <a href="{% url 'dashboard' %}"><span class="material-icons">dashboard</span> Dashboard</a>
+                <a href="{% url 'transactions' %}"><span class="material-icons">receipt</span> Transactions</a>
+                <a href="{% url 'budgets' %}"><span class="material-icons">calculate</span> Budgets</a>
+                <a href="{% url 'goals' %}"><span class="material-icons">flag</span> Goals</a>
+                <a href="{% url 'reports' %}"><span class="material-icons">bar_chart</span> Reports</a>
+                <a href="{% url 'ai_recommendations' %}"><span class="material-icons">psychology</span> AI Insights</a>
+                <a href="{% url 'notifications' %}"><span class="material-icons">notifications</span> Notifications</a>
+                <a href="{% url 'categories' %}"><span class="material-icons">category</span> Categories</a>
+                <a href="{% url 'profile' %}" class="active"><span class="material-icons">person</span> Profile & Settings</a>
+                <a href="{% url 'export' %}"><span class="material-icons">download</span> Export Data</a>
+            </nav>
+            <div class="sidebar-footer"><form method="POST" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="logout-btn"><span class="material-icons">logout</span> Logout</button></form></div>
+        </div>
+
+        <div class="main">
+            <div class="topbar">
+                <h3>Profile & Settings</h3>
+                <div class="topbar-right">
+                    <div class="search-box"><span class="material-icons">search</span><input type="text" placeholder="Search..."></div>
+                     <a href="{% url 'notifications' %}" class="notification-bell">
+                    <span class="material-icons">notifications_none</span>
+                    {% if unread_notifications_count > 0 %}
+                    <span class="badge">{{ unread_notifications_count }}</span>
+                    {% endif %}
+                </a>
+                    <button id="darkModeToggle" class="theme-btn"><span class="material-icons">dark_mode</span></button>
+                    <div class="divider"></div>
+                    <div class="user-info"><div class="avatar"><span class="material-icons">account_circle</span></div><span class="username">{{ request.user.username }}</span></div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="profile-container">
+                    {% if messages %}{% for message in messages %}<div class="alert alert-{{ message.tags }}">{{ message }}</div>{% endfor %}{% endif %}
+
+                    <form method="POST" action="{% url 'profile' %}">
+                        {% csrf_token %}<input type="hidden" name="update_profile" value="1">
+                        <div class="profile-card">
+                            <h4>Personal Information</h4>
+                            <label>Username</label><input type="text" name="username" value="{{ request.user.username }}" required>
+                            <label>Email Address</label><input type="email" name="email" value="{{ request.user.email }}" required>
+                            <label>First Name</label><input type="text" name="first_name" value="{{ request.user.first_name }}">
+                            <label>Last Name</label><input type="text" name="last_name" value="{{ request.user.last_name }}">
+                        </div>
+                        <div class="save-container"><button type="submit" class="save-btn"><span class="material-icons">save</span> Update Profile</button></div>
+                    </form>
+
+                    <form method="POST" action="{% url 'profile' %}" style="margin-top: 25px;">
+                        {% csrf_token %}<input type="hidden" name="change_password" value="1">
+                        <div class="profile-card">
+                            <h4>Change Password</h4>
+                            <label>Current Password</label><input type="password" name="current_password" placeholder="Enter current password" required>
+                            <label>New Password</label><input type="password" name="new_password" placeholder="Enter new password" required>
+                            <label>Confirm New Password</label><input type="password" name="confirm_password" placeholder="Confirm new password" required>
+                            <div class="info-text">Password must be at least 8 characters</div>
+                        </div>
+                        <div class="save-container"><button type="submit" class="save-btn"><span class="material-icons">lock</span> Change Password</button></div>
+                    </form>
+
+                    <form method="POST" action="{% url 'profile' %}" style="margin-top: 25px;">
+                        {% csrf_token %}<input type="hidden" name="update_preferences" value="1">
+                        <div class="profile-card">
+                            <h4>Preferences</h4>
+                            <label>Currency</label><select name="currency"><option value="USD" {% if preferences.currency == 'USD' %}selected{% endif %}>USD - US Dollar ($)</option><option value="EUR" {% if preferences.currency == 'EUR' %}selected{% endif %}>EUR - Euro (€)</option><option value="GBP" {% if preferences.currency == 'GBP' %}selected{% endif %}>GBP - British Pound (£)</option><option value="EGP" {% if preferences.currency == 'EGP' %}selected{% endif %}>EGP - Egyptian Pound (ج.م)</option></select>
+                            <label>Language</label><select name="language"><option value="en" {% if preferences.language == 'en' %}selected{% endif %}>English</option><option value="ar" {% if preferences.language == 'ar' %}selected{% endif %}>العربية (Arabic)</option></select>
+                            <label>Theme</label><select name="theme"><option value="light" {% if preferences.theme == 'light' %}selected{% endif %}>Light</option><option value="dark" {% if preferences.theme == 'dark' %}selected{% endif %}>Dark</option></select>
+                        </div>
+                        <div class="save-container"><button type="submit" class="save-btn"><span class="material-icons">settings</span> Save Preferences</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Transaction</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <style>
+        .edit-container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: var(--card-color);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .edit-container h2 { 
+            margin-bottom: 20px; 
+            color: var(--text-color); 
+        }
+        .form-group { 
+            margin-bottom: 15px; 
+        }
+        label { 
+            display: block; 
+            margin-bottom: 5px; 
+            font-weight: 600; 
+            color: var(--text-muted); 
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+        input:focus, select:focus { 
+            outline: none; 
+            border-color: var(--primary-color); 
+        }
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            margin-top: 10px; 
+        }
+        .cancel-btn { 
+            background-color: var(--border-color); 
+            color: var(--text-color); 
+            margin-top: 10px; 
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .cancel-btn:hover { 
+            background-color: var(--text-muted); 
+            color: white; 
+        }
+        
+        /* Alert styles */
+        .alert { 
+            padding: 12px 15px; 
+            margin-bottom: 20px; 
+            border-radius: 8px; 
+            font-size: 14px;
+        }
+        .alert-error { 
+            background: var(--danger-light, #ffebee); 
+            color: var(--danger-color); 
+            border: 1px solid var(--danger-color);
+        }
+        .alert-success { 
+            background: var(--primary-light, #e8f5e9); 
+            color: var(--primary-color); 
+            border: 1px solid var(--primary-color);
+        }
+        
+        /* Logout link */
+        .logout-link { 
+            text-align: right; 
+            margin-bottom: 20px; 
+            padding-bottom: 10px; 
+            border-bottom: 1px solid var(--border-color); 
+            color: var(--text-muted);
+        }
+        .logout-link strong {
+            color: var(--text-color);
+        }
+        .logout-link button {
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+            width: auto;
+            margin-top: 0;
+        }
+        .logout-link button:hover {
+            color: var(--danger-hover, #c62828);
+        }
+        
+        /* ===== DARK MODE OVERRIDES ===== */
+        body.dark-mode .edit-container {
+            background: var(--card-color);
+            border-color: var(--border-color);
+        }
+        
+        body.dark-mode .alert-error {
+            background: #2c1515;
+            color: #ef5350;
+            border: 1px solid #ef5350;
+        }
+        
+        body.dark-mode .alert-success {
+            background: #152015;
+            color: #4caf50;
+            border: 1px solid #4caf50;
+        }
+        
+        body.dark-mode .logout-link {
+            border-bottom-color: var(--border-color);
+        }
+        
+        body.dark-mode .cancel-btn {
+            background-color: var(--border-color);
+            color: var(--text-color);
+        }
+        
+        body.dark-mode .cancel-btn:hover {
+            background-color: var(--text-muted);
+            color: white;
+        }
+        
+        /* Improve input styling in dark mode */
+        body.dark-mode input, 
+        body.dark-mode select {
+            background: var(--bg-color);
+            border-color: var(--border-color);
+            color: var(--text-color);
+        }
+        
+        body.dark-mode input:focus, 
+        body.dark-mode select:focus {
+            border-color: var(--primary-color);
+        }
+        
+        /* Fix placeholder text color in dark mode */
+        body.dark-mode input::placeholder {
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="edit-container">
+        <div class="logout-link">
+            <span>Logged in as: <strong>{{ request.user.username }}</strong></span>
+            <form method="POST" action="{% url 'logout' %}" style="display: inline; margin-left: 15px;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+
+        <h2>Edit Transaction</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Amount ($):</label>
+                <input type="number" name="amount" step="0.01" value="{{ transaction.amount }}" required>
+            </div>
+            <div class="form-group">
+                <label>Type:</label>
+                <select name="type" required>
+                    <option value="expense" {% if transaction.type == 'expense' %}selected{% endif %}>Expense (-)</option>
+                    <option value="income" {% if transaction.type == 'income' %}selected{% endif %}>Income (+)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Category:</label>
+                <select name="category_id" required>
+                    {% for category in categories %}
+                    <option value="{{ category.id }}" {% if category.id == transaction.category.id %}selected{% endif %}>{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Date:</label>
+                <input type="date" name="date" value="{{ transaction.date|date:'Y-m-d' }}" required>
+            </div>
+            <div class="form-group">
+                <label>Description:</label>
+                <input type="text" name="description" value="{{ transaction.description|default:'' }}">
+            </div>
+            <button type="submit" class="btn-primary">Update Transaction</button>
+        </form>
+        <a href="{% url 'transactions' %}">
+            <button class="cancel-btn">Cancel</button>
+        </a>
+    </div>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
